@@ -58,7 +58,7 @@ sono facoltativi. Ogni giocatore ha sempre un voto.
 
 ## English
 
-[Play in English](../README.en.md) · [Game design](design.en.md) · [Compare two towns](demo/README.md)
+[Play in English](../README.en.md) · [Game design](design.en.md) · [Compare two towns](demo/README.en.md)
 
 ### Join the village
 
@@ -92,7 +92,7 @@ the deadline moves to 21:00 the following day. Check the date on the issue. The 
 when the tally actually runs, even if delayed.
 
 The highlighted plot shows where the winning project will go. Options show immediate costs
-and benefits before upkeep and events. The [archive](../town/README.md) records the count
+and benefits before upkeep and events. The [English archive](../town/README.en.md) records the count
 time, map, newspaper, votes and changes in resources. Every seven turns, a new season begins
 and the weekly summary appears. Every thirty turns the village reviews its progress.
 

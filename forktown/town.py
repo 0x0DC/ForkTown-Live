@@ -174,7 +174,7 @@ class Town:
             raise ValueError("This checkpoint needs its original game rules")
         # Only prune generated, future files from the child's copy.
         for item in (self.folder / "days").iterdir():
-            match = re.fullmatch(r"(\d{4,})\.(json|png|md)", item.name)
+            match = re.fullmatch(r"(\d{4,})\.(json|png|md|en\.md)", item.name)
             if match and int(match[1]) > turn:
                 item.unlink()
         self.meta = dict(format=1, repo=repo, turn=turn, idle=0, poll=None, previous=None,
@@ -194,7 +194,7 @@ class Town:
         # Point the child at the selected checkpoint from the outset.
         save(target / "session.json", dict(self.meta, turn=turn))
         for i in range(turn+1):
-            for suffix in ("json", "md", "png"):
+            for suffix in ("json", "md", "en.md", "png"):
                 p = self.folder / f"days/{i:04}.{suffix}"
                 if p.exists():
                     copy2(p, target / "days")

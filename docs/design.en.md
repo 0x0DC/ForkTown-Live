@@ -106,7 +106,7 @@ When proposing a change, you can refer to a specific rule by number.
 
 ## One meadow, two stories
 
-The [local demo](demo/README.md) simulates votes and skips sign-ups, starting with the vote
+The [local demo](demo/README.en.md) simulates votes and skips sign-ups, starting with the vote
 to name the village. At the end of turn 7, the village has 20 rations, 15 units of wood
 and 12 coins. The next day, the community decides what to build.
 

@@ -66,22 +66,12 @@ def evening(town, local: datetime):
 
 def registration(repo):
     marker = f"<!-- forktown:registration:v1:{repo} -->"
-    title = "🏡 ForkTown · Unisciti ai fondatori / Join the founders"
+    title = "🏡 ForkTown · Join the founders / Unisciti ai fondatori"
     body = f"""{marker}
 
 **[Italiano](https://github.com/{repo}#readme) · [English](https://github.com/{repo}/blob/main/README.en.md)**
 
-**Per iscriverti aggiungi 🎉 a questo messaggio. · React with 🎉 on this post to join.**
-
-## Italiano
-
-Usa un account personale. Puoi ritirarti rimuovendo la reazione prima dell’apertura del voto. Le altre reazioni e i commenti non contano.
-
-Ogni sera dalle **21, ora di Roma**, controlliamo le iscrizioni. Servono **{MIN_PLAYERS} giocatori reali** e cinque mestieri assegnati automaticamente agli abitanti simulati. Il contadino, il falegname, il costruttore, l’esploratore e il medico arrivano uno alla volta. I partecipanti non devono scegliere un mestiere.
-
-Quando entrambe le condizioni sono soddisfatte, si apre una nuova Issue per scegliere il nome. Questa pagina raccoglie solo iscrizioni. GitHub mostra le reazioni a chi ha accesso al repository. Il gioco conserva il totale, senza nomi o identificativi.
-
-[Segui la fondazione](https://github.com/{repo}#readme)
+**React with 🎉 on this post to join. · Per iscriverti aggiungi 🎉 a questo messaggio.**
 
 ## English
 
@@ -91,7 +81,17 @@ Each evening from **21:00 Europe/Rome** we check for **{MIN_PLAYERS} real player
 
 Once both requirements are met, a separate naming ballot opens. This issue is for registration only. Reactions are visible on GitHub to people with access. The game saves only the total, without names or identifiers.
 
-[Track the settlement](https://github.com/{repo}/blob/main/README.en.md)"""
+[Track the settlement](https://github.com/{repo}/blob/main/README.en.md)
+
+## Italiano
+
+Usa un account personale. Puoi ritirarti rimuovendo la reazione prima dell’apertura del voto. Le altre reazioni e i commenti non contano.
+
+Ogni sera dalle **21, ora di Roma**, controlliamo le iscrizioni. Servono **{MIN_PLAYERS} giocatori reali** e cinque mestieri assegnati automaticamente agli abitanti simulati. Il contadino, il falegname, il costruttore, l’esploratore e il medico arrivano uno alla volta. I partecipanti non devono scegliere un mestiere.
+
+Quando entrambe le condizioni sono soddisfatte, si apre una nuova Issue per scegliere il nome. Questa pagina raccoglie solo iscrizioni. GitHub mostra le reazioni a chi ha accesso al repository. Il gioco conserva il totale, senza nomi o identificativi.
+
+[Segui la fondazione](https://github.com/{repo}#readme)"""
     return marker, title, body
 
 

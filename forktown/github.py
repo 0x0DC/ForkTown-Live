@@ -68,10 +68,11 @@ class GitHub:
     def retire(self, poll, link, reason=None):
         issue = self.check(poll)
         if "<!-- forktown:retired -->" not in issue["body"]:
-            note = ("**Annullata / Voided** · " + reason if reason else
-                    f"[Risultato e cronaca / Results and news]({link})")
+            note = ("**Voided / Annullata** · " + reason if reason else
+                    f"[Results and news]({link.removesuffix('.md')}.en.md) · [Risultato e cronaca]({link})")
             if poll["marker"].startswith("<!-- forktown:registration:"):
-                note = f"**Fondazione conclusa / Settlement founded.** [Al borgo / Visit town]({link})"
+                note = (f"**Settlement founded / Fondazione conclusa.** "
+                        f"[Visit town]({link}/blob/main/README.en.md) · [Al borgo]({link})")
             body = issue["body"].replace(poll["marker"], poll["marker"]+"\n<!-- forktown:retired -->\n\n"+note, 1)
             self.request(f"/{poll['number']}", {"state": "closed", "body": body})
 

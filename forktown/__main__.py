@@ -51,8 +51,8 @@ def exhibit(towns, out):
             "## 07 · La strada al fiume / A route to the river", display(s, "it"), display(s, "en"),
             "![Valle / Valley](07.png)"]
     copy2(towns[0].folder / "days/0007.png", out / "07.png")
+    offer = towns[0].day(7)["offer"]
     for lang in ("it", "en"):
-        offer = towns[0].day(7)["offer"]
         text += ["**" + offer["title"][lang] + "**", options(offer, lang)]
     for town, title in zip(towns, ["Orto / Garden", "Mercato / Market"]):
         day = town.day(8)
@@ -72,6 +72,24 @@ def exhibit(towns, out):
                         for name, t in zip(["Orto / Garden","Mercato / Market"], towns)),
              "[Ripeti la prova / Replay locally](../play.md)"]
     write(out / "README.md", "\n\n".join(text))
+    english = [
+        "# The riverside meadow", "[Play in English](../../README.en.md) · [Italiano](README.md)",
+        "Two simulated towns share the same first seven turns. Follow what happens when they vote differently on turn eight.",
+        "## Turn 7 · A route to the river", display(s, "en"), "![The meadow next to the river](07.png)",
+        "**" + offer["title"]["en"] + "**", options(offer, "en"),
+    ]
+    for town, name in zip(towns, ("Garden", "Market")):
+        day = town.day(8)
+        english += [f"## Turn 8 · {name}", f"![{name} in the meadow]({town.meta['repo']}.png)",
+                    " · ".join(f"{e} {n}" for e, n in zip(MARKS, day["ballot"]["counts"])),
+                    display(day["state"], "en", s), day["story"]["body"]["en"]]
+    english += ["## Turn 14 · After the flood",
+                "The flood takes eight rations from the garden. The stalls have earned two coins a day.",
+                "| Timeline | Food | Coins |\n|---|---:|---:|\n" +
+                "\n".join(f"| {name} | {t.state['food']} | {t.state['coins']} |"
+                          for name, t in zip(("Garden", "Market"), towns)),
+                "To replay both outcomes, run `python -m forktown --lang en demo` after [setup](../play.md#english)."]
+    write(out / "README.en.md", "\n\n".join(english))
 
 
 def show(town, lang):
@@ -90,6 +108,10 @@ def show(town, lang):
         if phase["register"]:
             print("🎉", "Iscriviti al borgo" if it else "Join the village", phase["register"]["url"])
     else:
+        if town.state["turn"]:
+            story = town.current["story"]
+            print("La voce del borgo" if it else "The Valley Post", "·", story["title"][lang])
+            print(story["body"][lang])
         offer = town.current["offer"]
         print(offer["title"][lang])
         print(offer["hint"][lang])

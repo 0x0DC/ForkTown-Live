@@ -72,6 +72,6 @@ People **10** · Food **70** · Wood **33** · Coins **12** · Happiness **64**
 
 ---
 
-[Archive and weekly reports](town/README.md) · [Two timelines](docs/demo/README.md) · [Rules and forks](docs/play.md#english) · [Game design](docs/design.en.md) · [Contribute](CONTRIBUTING.md)
+[Archive and weekly reports](town/README.en.md) · [Two timelines](docs/demo/README.en.md) · [Rules and forks](docs/play.md#english) · [Game design](docs/design.en.md) · [Contribute](CONTRIBUTING.md)
 
 ForkTown 0.3.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)
