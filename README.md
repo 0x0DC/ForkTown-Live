@@ -18,7 +18,7 @@ Ada ha portato il pane. Nilo ha piantato un cartello ancora senza nome. Prima di
 
 **Scrivere 🎉 in un commento non ti iscrive.** Anche le reazioni alle risposte sono escluse. Il totale nel README si aggiorna al controllo successivo.
 
-**0/10** giocatori reali iscritti  ·  **0/5** mestieri coperti
+**1/10** giocatori reali iscritti  ·  **0/5** mestieri coperti
 
 Dalle 21, ora di Roma, il borgo riconta le iscrizioni e accoglie un nuovo abitante a sera fino al quinto mestiere. Al primo controllo serale con entrambi i requisiti si apre il voto sul nome.
 
@@ -62,7 +62,7 @@ Ada brought bread. Nilo put up a sign with no name yet. Before we name this plac
 
 **A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. The README total updates at the next check.
 
-**0/10** real players registered  ·  **0/5** trades filled
+**1/10** real players registered  ·  **0/5** trades filled
 
 From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.
 
