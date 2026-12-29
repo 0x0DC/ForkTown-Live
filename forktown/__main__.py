@@ -5,8 +5,11 @@ import argparse
 from pathlib import Path
 from shutil import copy2
 
+from . import foundation
 from .press import MARKS, display, options, publish
 from .town import Town, write
+
+READMES = {"it": "README.md", "en": "README.en.md"}
 
 
 def play(town, scores):
@@ -14,10 +17,11 @@ def play(town, scores):
     publish(town)
 
 
-def demo(folder):
+def demo(folder, lang="it"):
     folder = Path(folder)
-    if folder.exists() and any(folder.iterdir()):
-        raise ValueError(f"{folder} is not empty. Choose another directory.")
+    if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
+        raise ValueError(f"{folder} · Scegli una cartella vuota." if lang == "it"
+                         else f"{folder} · Choose an empty directory.")
     original = Town.create(folder / "orto", "orto")
     publish(original)
     for _ in range(7):
@@ -34,7 +38,7 @@ def demo(folder):
     for town, expected in ((original, [34, 12]), (other, [20, 30])):
         if [town.state["food"], town.state["coins"]] != expected:
             raise ValueError("Unexpected totals on turn 14")
-        print(town.root, display(town.state, "it"))
+        print(town.root / READMES[lang], display(town.state, lang))
     return original, other
 
 
@@ -42,7 +46,7 @@ def exhibit(towns, out):
     out.mkdir(exist_ok=True, parents=True)
     s = towns[0].day(7)["state"]
     text = ["# Il prato sul fiume · The riverside meadow",
-            "[← ForkTown](../../README.md)",
+            "← ForkTown · [Italiano](../../README.md) · [English](../../README.en.md)",
             "Prova accelerata con voti simulati · Accelerated replay with simulated votes",
             "## 07 · La strada al fiume / A route to the river", display(s, "it"), display(s, "en"),
             "![Valle / Valley](07.png)"]
@@ -61,7 +65,8 @@ def exhibit(towns, out):
     text += ["## 14 · Dopo la piena / After the flood",
              "L’orto perde 8 razioni nella piena. Le bancarelle hanno fruttato due monete al giorno. "
              "Il terreno è lo stesso, i raccolti e il tesoro no.",
-             "The flood takes 8 rations from the garden. The stalls have earned two coins a day.",
+             "The flood takes 8 rations from the garden. The stalls have earned two coins a day. "
+             "The same plot has yielded different harvests and different fortunes.",
              "| Ramo / Timeline | Cibo / Food | Monete / Coins |\n|---|---:|---:|\n" +
              "\n".join(f"| {name} | {t.state['food']} | {t.state['coins']} |"
                         for name, t in zip(["Orto / Garden","Mercato / Market"], towns)),
@@ -69,14 +74,43 @@ def exhibit(towns, out):
     write(out / "README.md", "\n\n".join(text))
 
 
-def main():
-    parser = argparse.ArgumentParser(prog="python -m forktown")
+def show(town, lang):
+    it = lang == "it"
+    print(town.state["name"], "·", "Turno" if it else "Turn", town.state["turn"])
+    print(display(town.state, lang))
+    if town.founding:
+        phase = town.meta["foundation"]
+        roles = town.state.get("roles", [])
+        print(f"{phase['players']}/{foundation.MIN_PLAYERS}",
+              "giocatori reali iscritti" if it else "real players registered")
+        print(f"{len(roles)}/{len(foundation.JOBS)}", "mestieri coperti" if it else "trades filled")
+        present, pending = ("Presente", "In arrivo") if it else ("Here", "Expected")
+        for job, labels in foundation.JOBS.items():
+            print(labels[0 if it else 2], "·", present if job in roles else pending)
+        if phase["register"]:
+            print("🎉", "Iscriviti al borgo" if it else "Join the village", phase["register"]["url"])
+    else:
+        offer = town.current["offer"]
+        print(offer["title"][lang])
+        print(offer["hint"][lang])
+        print(options(offer, lang))
+        if town.meta["poll"]:
+            print("Vota su GitHub" if it else "Vote on GitHub", town.meta["poll"]["url"])
+    print(town.root / READMES[lang])
+
+
+def main(argv=None):
+    # A missing subcommand flag must not overwrite --lang set before the command.
+    language = argparse.ArgumentParser(add_help=False)
+    language.add_argument("--lang", choices=READMES, default=argparse.SUPPRESS,
+                          help="lingua di gioco / game language (default: it)")
+    parser = argparse.ArgumentParser(prog="python -m forktown", parents=[language])
     commands = parser.add_subparsers(dest="action", required=True)
-    trial = commands.add_parser("demo", help="seven days, two forks, seven more days")
+    trial = commands.add_parser("demo", parents=[language], help="seven days, two forks, seven more days")
     trial.add_argument("path", nargs="?", type=Path, default=Path(".demo"))
     trial.add_argument("--exhibit", action="store_true", help="refresh docs/demo")
     for command in ["new", "show", "vote", "fork"]:
-        p = commands.add_parser(command)
+        p = commands.add_parser(command, parents=[language])
         p.add_argument("path", type=Path)
         if command == "vote":
             p.add_argument("turn", type=int)
@@ -84,33 +118,35 @@ def main():
         if command == "fork":
             p.add_argument("turn", type=int)
             p.add_argument("destination", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    lang = getattr(args, "lang", "it")
+    if args.action in ("new", "fork"):
+        dest = args.destination if args.action == "fork" else args.path
+        if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
+            parser.error("Scegli una cartella vuota." if lang == "it" else "Choose an empty directory.")
     if args.action == "demo":
-        towns = demo(args.path)
+        try:
+            towns = demo(args.path, lang)
+        except ValueError as exc:
+            parser.error(str(exc))
         if args.exhibit:
             exhibit(towns, Path("docs/demo"))
         return
     if args.action == "new":
-        if args.path.exists() and any(args.path.iterdir()):
-            parser.error("Choose an empty directory")
         town = Town.create(args.path)
         publish(town)
     else:
         town = Town(args.path)
         if args.action == "vote":
             if "/" in town.meta["repo"]:
-                parser.error("Never simulate votes in a GitHub town. Fork it to a new directory.")
+                parser.error("Per simulare voti crea prima un fork locale in una nuova cartella."
+                             if lang == "it" else "Never simulate votes in a GitHub town. Fork it to a new directory.")
             town.resolve(args.turn, args.totals)
             publish(town)
         if args.action == "fork":
-            if args.destination.exists() and any(args.destination.iterdir()):
-                parser.error("Choose an empty directory")
             town = town.fork_to(args.destination, args.turn, args.destination.name)
             publish(town)
-    print(town.state["name"], town.state["turn"], display(town.state, "it"))
-    print(town.current["offer"]["title"]["it"])
-    print(options(town.current["offer"], "it"))
-    print(town.root / "README.md")
+    show(town, lang)
 
 
 if __name__ == "__main__":

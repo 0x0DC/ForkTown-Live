@@ -1,6 +1,8 @@
-# ForkTown · La fondazione
+# ForkTown · La fondazione / Founding the village
 
-[English](README.en.md) · Beta
+**[Italiano](#italiano) · [English](README.en.md)**  ·  **[🎉 Iscriviti / Join the village](https://github.com/0x0DC/ForkTown-Live/issues/1)**
+
+## Italiano
 
 Un gioco cooperativo su GitHub. Ogni giorno scegliamo insieme come far crescere il borgo. Con un fork puoi ripartire da una decisione passata e scoprire un altro futuro.
 
@@ -32,6 +34,44 @@ Abitanti **10** · Cibo **70** · Legname **33** · Monete **12** · Felicità *
 
 ---
 
-[Archivio e settimane](town/README.md) · [Due città, un bivio](docs/demo/README.md) · [Regole e fork](docs/play.md) · [Contribuisci](CONTRIBUTING.md)
+[Archivio e settimane](town/README.md) · [Due città, un bivio](docs/demo/README.md) · [Regole e fork](docs/play.md#italiano) · [Progetto](docs/design.it.md) · [Contribuisci](CONTRIBUTING.md)
+
+ForkTown 0.3.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)
+
+---
+
+## English
+
+A cooperative game on GitHub. Each day we choose how the village grows. Fork a past decision to explore a different future.
+
+### A place in the valley
+
+Ada brought bread. Nilo put up a sign with no name yet. Before we name this place, we need a community.
+
+**[🎉 Join the village →](https://github.com/0x0DC/ForkTown-Live/issues/1)**  ·  React with 🎉 on the opening post.
+
+**0/10** real players registered  ·  **0/5** trades filled
+
+From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.
+
+![ForkTown](town/valley.png)
+
+### Simulated residents
+
+Each arrival brings seven rations. Food stays untouched until the first turn. Simulated residents do not count as players.
+
+| Trade | Duty | Status |
+|---|---|---|
+| Farmer | Tends the fields and prepares the harvest. | Expected |
+| Carpenter | Cuts planks for new homes. | Expected |
+| Builder | Builds shelter for new arrivals. | Expected |
+| Scout | Marks safe trails across the valley. | Expected |
+| Medic | Opens the first aid station. | Expected |
+
+People **10** · Food **70** · Wood **33** · Coins **12** · Happiness **64**
+
+---
+
+[Archive and weekly reports](town/README.md) · [Two timelines](docs/demo/README.md) · [Rules and forks](docs/play.md#english) · [Game design](docs/design.en.md) · [Contribute](CONTRIBUTING.md)
 
 ForkTown 0.3.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)

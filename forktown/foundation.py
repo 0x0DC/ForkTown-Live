@@ -69,9 +69,13 @@ def registration(repo):
     title = "🏡 ForkTown · Unisciti ai fondatori / Join the founders"
     body = f"""{marker}
 
-## Entra nel borgo
+**[Italiano](https://github.com/{repo}#readme) · [English](https://github.com/{repo}/blob/main/README.en.md)**
 
-Aggiungi **🎉** al primo messaggio di questa pagina per iscriverti. Rimuovi la reazione per ritirarti prima dell’apertura del voto. Basta un account personale. Le altre reazioni e i commenti non contano.
+**Per iscriverti aggiungi 🎉 a questo messaggio. · React with 🎉 on this post to join.**
+
+## Italiano
+
+Usa un account personale. Puoi ritirarti rimuovendo la reazione prima dell’apertura del voto. Le altre reazioni e i commenti non contano.
 
 Ogni sera dalle **21, ora di Roma**, controlliamo le iscrizioni. Servono **{MIN_PLAYERS} giocatori reali** e cinque mestieri assegnati automaticamente agli abitanti simulati. Il contadino, il falegname, il costruttore, l’esploratore e il medico arrivano uno alla volta. I partecipanti non devono scegliere un mestiere.
 
@@ -79,9 +83,9 @@ Quando entrambe le condizioni sono soddisfatte, si apre una nuova Issue per sceg
 
 [Segui la fondazione](https://github.com/{repo}#readme)
 
-## Join the settlement
+## English
 
-React with **🎉** on this opening post to sign up. Remove the reaction to withdraw before voting opens. Each personal account counts once. Comments and other reactions do not count.
+Each personal GitHub account counts once. Remove your reaction to withdraw before voting opens. Comments and other reactions do not count.
 
 Each evening from **21:00 Europe/Rome** we check for **{MIN_PLAYERS} real players** and five trades assigned automatically to simulated residents. A farmer, carpenter, builder, scout and medic arrive one at a time. Players need not choose a job.
 
@@ -99,9 +103,7 @@ def bulletin(town, lang):
     def tr(a, b):
         return a if it else b
     enrolled = phase["register"]
-    lines = ["# ForkTown · " + tr("La fondazione", "Founding the village"),
-             tr("[English](README.en.md) · Beta", "[Italiano](README.md) · Beta"),
-             tr("Un gioco cooperativo su GitHub. Ogni giorno scegliamo insieme come far crescere il borgo. "
+    lines = [tr("Un gioco cooperativo su GitHub. Ogni giorno scegliamo insieme come far crescere il borgo. "
                 "Con un fork puoi ripartire da una decisione passata e scoprire un altro futuro.",
                 "A cooperative game on GitHub. Each day we choose how the village grows. "
                 "Fork a past decision to explore a different future."),

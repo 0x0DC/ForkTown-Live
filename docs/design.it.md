@@ -1,6 +1,6 @@
 # ForkTown · Come nasce una città
 
-**Beta pubblica v0.3.0** · [Gioca su ForkTown-Live](https://github.com/0x0DC/ForkTown-Live) · [Regole in italiano e inglese](play.md) · [Contribuisci](../CONTRIBUTING.md)
+**Beta pubblica v0.3.0** · [English](design.en.md) · [Gioca su ForkTown-Live](https://github.com/0x0DC/ForkTown-Live) · [Regole in italiano e inglese](play.md) · [Contribuisci](../CONTRIBUTING.md)
 
 Sull’ultimo prato vicino al fiume c’è posto per un orto, un mercato o un parco.
 La comunità sceglie una sola opera. Chi si chiede «E se avessimo scelto il mercato?»

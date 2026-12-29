@@ -1,6 +1,6 @@
 # Il prato sul fiume · The riverside meadow
 
-[← ForkTown](../../README.md)
+← ForkTown · [Italiano](../../README.md) · [English](../../README.en.md)
 
 Prova accelerata con voti simulati · Accelerated replay with simulated votes
 
@@ -8,7 +8,7 @@ Prova accelerata con voti simulati · Accelerated replay with simulated votes
 
 Abitanti **10** · Cibo **20** · Legname **15** · Monete **12** · Felicità **70**
 
-People **10** · Food **20** · Wood **15** · Coins **12** · Joy **70**
+People **10** · Food **20** · Wood **15** · Coins **12** · Happiness **70**
 
 ![Valle / Valley](07.png)
 
@@ -36,7 +36,7 @@ People **10** · Food **20** · Wood **15** · Coins **12** · Joy **70**
 
 Abitanti **10** · Cibo **24** (+4) · Legname **7** (-8) · Monete **12** · Felicità **70**
 
-People **10** · Food **24** (+4) · Wood **7** (-8) · Coins **12** · Joy **70**
+People **10** · Food **24** (+4) · Wood **7** (-8) · Coins **12** · Happiness **70**
 
 Ada mette da parte quattro razioni. Il fiume lambisce il primo gradino del ponte.
 
@@ -50,7 +50,7 @@ Ada sets four rations aside. Water laps at the first step of the bridge.
 
 Abitanti **10** · Cibo **20** · Legname **5** (-10) · Monete **18** (+6) · Felicità **70**
 
-People **10** · Food **20** · Wood **5** (-10) · Coins **18** (+6) · Joy **70**
+People **10** · Food **20** · Wood **5** (-10) · Coins **18** (+6) · Happiness **70**
 
 Nilo incassa sei monete dai mercanti. Le oche occupano il banco del pesce.
 
@@ -60,7 +60,7 @@ Nilo collects six coins from the traders. The geese take over the fish stall.
 
 L’orto perde 8 razioni nella piena. Le bancarelle hanno fruttato due monete al giorno. Il terreno è lo stesso, i raccolti e il tesoro no.
 
-The flood takes 8 rations from the garden. The stalls have earned two coins a day.
+The flood takes 8 rations from the garden. The stalls have earned two coins a day. The same plot has yielded different harvests and different fortunes.
 
 | Ramo / Timeline | Cibo / Food | Monete / Coins |
 |---|---:|---:|

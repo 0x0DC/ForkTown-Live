@@ -2,7 +2,7 @@
 
 **Beta pubblica / Public beta · v0.3.0** · [0x0DC/ForkTown-Live](https://github.com/0x0DC/ForkTown-Live)
 
-[Italiano](#italiano) · [English](#english) · [Due città, un bivio / Two timelines](demo/README.md) · [Progetto](design.it.md) · [Contribuisci / Contribute](../CONTRIBUTING.md)
+[Italiano](#italiano) · [English](#english) · [Due città, un bivio / Two timelines](demo/README.md) · [Progetto](design.it.md) · [Game design](design.en.md) · [Contribuisci / Contribute](../CONTRIBUTING.md)
 
 ## Italiano
 
@@ -58,6 +58,8 @@ sono facoltativi. Ogni giocatore ha sempre un voto.
 
 ## English
 
+[Play in English](../README.en.md) · [Game design](design.en.md) · [Compare two towns](demo/README.md)
+
 ### Join the village
 
 1. Open **Join the village** in the [English README](../README.en.md).
@@ -86,8 +88,7 @@ the previous evening once, up to but **not including 06:00**. Overdue regular po
 are counted at the next run, even after 06:00. Missed turns never run in bulk.
 
 Each new public poll lasts **at least 18 hours**. If the next 21:00 would allow less time,
-the deadline moves
-to 21:00 the following day. Check the date on the issue. The count uses reactions present
+the deadline moves to 21:00 the following day. Check the date on the issue. The count uses reactions present
 when the tally actually runs, even if delayed.
 
 The highlighted plot shows where the winning project will go. Options show immediate costs
@@ -128,7 +129,8 @@ del repository, usa Python 3.9–3.13 e cartelle vuote. Dopo l’installazione p
 
 The demo skips registration and simulates seven turns, then seven more on two branches.
 Run from the repository root with Python 3.9–3.13 and empty destinations. Once installed,
-you can play offline.
+you can play offline. Add `--lang en` to any command for English output. For example,
+`python -m forktown show . --lang en` displays the live village from your checkout.
 
 ```sh
 python3 -m venv .venv
@@ -148,8 +150,8 @@ python -m forktown vote .demo/parco 8 1 2 9
 concluso nella città scaricata con `python -m forktown fork . 0 .demo/nuova`, sostituendo
 `0` con il numero desiderato.
 
-`vote` takes the turn and counts in 👍 ❤️ 🚀 order. Compare `.demo/orto/README.md` and
-`.demo/mercato/README.md`. To start from a saved turn in the downloaded town,
+`vote` takes the turn and counts in 👍 ❤️ 🚀 order. Compare `.demo/orto/README.en.md` and
+`.demo/mercato/README.en.md`. To start from a saved turn in the downloaded town,
 use `python -m forktown fork . 0 .demo/nuova` with the desired turn in place of `0`.
 
 ## Gestire una città / Run a village

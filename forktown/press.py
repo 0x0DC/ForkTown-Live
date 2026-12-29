@@ -1,13 +1,13 @@
 """Bilingual publications, generated only from the saved town and aggregate votes."""
 from __future__ import annotations
 
-from . import __version__, art, foundation
+from . import __version__, art, engine, foundation
 from .town import write
 
 MARKS = ("👍", "❤️", "🚀")
 FIELDS = ("population", "food", "wood", "coins", "joy")
 IT = ("Abitanti", "Cibo", "Legname", "Monete", "Felicità")
-EN = ("People", "Food", "Wood", "Coins", "Joy")
+EN = ("People", "Food", "Wood", "Coins", "Happiness")
 SEASONS = {"spring": ("Primavera", "Spring"), "summer": ("Estate", "Summer"),
            "autumn": ("Autunno", "Autumn"), "winter": ("Inverno", "Winter")}
 
@@ -30,7 +30,7 @@ def options(offer, lang):
 def ballot_text(town, deadline, marker, image):
     offer = town.current["offer"]
     day = town.state["turn"] + 1
-    title = f"🗳️ {town.state['name']} · {day:02d} · {offer['title']['it']}"
+    title = f"🗳️ {town.state['name']} · {day:02d} · {offer['title']['it']} / {offer['title']['en']}"
     lines = [marker,
              "**Una sola reazione a questo messaggio.** Puoi cambiarla fino allo scrutinio. "
              "Più scelte annullano il voto.\n\n"
@@ -39,7 +39,8 @@ def ballot_text(town, deadline, marker, image):
              "📅 " + deadline + " · Europe/Rome · Chiusura prevista / Target close"
              if not town.paused else "⏸ Pausa · Vota per riprendere / Vote to resume at the next check"]
     for lang in ("it", "en"):
-        lines += ["## " + offer["title"][lang], offer["hint"][lang], options(offer, lang),
+        lines += ["## Italiano" if lang == "it" else "## English",
+                  "### " + offer["title"][lang], offer["hint"][lang], options(offer, lang),
                   display(town.state, lang)]
     lines += [f"![Valle / Valley]({image})", f"Sorteggio / Tie seed · `{town.seed}`"]
     return title, "\n\n".join(lines)
@@ -52,11 +53,13 @@ def report(town, n):
     choice = result["choice"]
     story = day["story"]
     s = day["state"]
-    sections = [f"# {s['name']} · {n:02d}", f"[Archivio / Archive](../README.md) · [JSON]({n:04}.json)"]
+    sections = [f"# {s['name']} · {n:02d}", "**[Italiano](#italiano) · [English](#english)**",
+                f"[Archivio / Archive](../README.md) · [JSON]({n:04}.json)"]
     for lang in ("it", "en"):
         winner = (("Nessuna scelta" if lang == "it" else "No decision") if choice is None
                   else MARKS[choice] + " " + before["offer"]["options"][choice]["label"][lang])
-        sections += ["## " + story["title"][lang], story["body"][lang],
+        sections += ["## Italiano" if lang == "it" else "## English",
+                     "### " + story["title"][lang], story["body"][lang],
                      before["offer"]["title"][lang] + " → **" + winner + "**",
                      display(s, lang, before["state"])]
         if lang == "it":
@@ -74,7 +77,7 @@ def report(town, n):
 
 def archive(town):
     n = town.state["turn"]
-    lines = ["# Archivio · Archive", "[ForkTown](../README.md) · [English](../README.en.md)",
+    lines = ["# Archivio · Archive", "ForkTown · [Italiano](../README.md) · [English](../README.en.md)",
              "[Fondazione / Foundation](days/0000.png)"]
     for end in range((n+6)//7*7, 0, -7):
         start = end - 6
@@ -93,15 +96,18 @@ def archive(town):
     return "\n\n".join(lines)
 
 
-def front(town, lang):
+def front(town, lang, *, embedded=False):
     s, offer, poll = town.state, town.current["offer"], town.meta["poll"]
     it = lang == "it"
     def tr(a, b):
         return a if it else b
     n = s["turn"]
-    lines = [f"# ForkTown · {tr('Turno', 'Turn')} {n+1:02}",
-             tr("[English](README.en.md)", "[Italiano](README.md)")
-             + f"  ·  **{s['name']}**  ·  " + SEASONS[s["season"]][int(not it)],
+    stage = (tr("La fondazione", "Founding the village") if town.founding else
+             f"{tr('Turno', 'Turn')} {n+1:02}")
+    heading = (["## " + tr("Italiano", "English")] if embedded else
+               ["# ForkTown · " + stage, tr("[English](README.en.md)", "[Italiano](README.md#italiano)")])
+    season = engine.SEASONS[(n // 7) % len(engine.SEASONS)]
+    lines = [f"**{s['name']}**  ·  " + SEASONS[season][int(not it)],
              "### " + offer["title"][lang], offer["hint"][lang]]
     if poll:
         lines += [f"**[🗳️ {tr('Vota su GitHub', 'Vote on GitHub')} →]({poll['url']})**  ·  "
@@ -123,8 +129,9 @@ def front(town, lang):
         lines = foundation.bulletin(town, lang) + [display(s, lang)]
     elif n:
         news = town.current["story"]
-        lines += ["## " + tr("La voce del borgo", "The Valley Post"),
-                  f"**[{news['title'][lang]}](town/days/{n:04}.md)**", news["body"][lang]]
+        anchor = tr("italiano", "english")
+        lines += ["### " + tr("La voce del borgo", "The Valley Post"),
+                  f"**[{news['title'][lang]}](town/days/{n:04}.md#{anchor})**", news["body"][lang]]
     else:
         lines += [tr("Il borgo è pronto. Scegliamo il nome e scriviamo insieme la sua storia.",
                      "The village is ready. Let’s name it and write its story together.")]
@@ -132,13 +139,28 @@ def front(town, lang):
         parent = town.meta["parent"]
         lines += [tr("Bivio", "Branched from") + f" · {parent['repo']} · {parent['turn']:02}"]
     lines += ["---", tr("[Archivio e settimane](town/README.md) · [Due città, un bivio](docs/demo/README.md) · "
-                       "[Regole e fork](docs/play.md) · [Contribuisci](CONTRIBUTING.md)",
-                       "[Archive and weeks](town/README.md) · [Two timelines](docs/demo/README.md) · "
-                       "[Rules and forks](docs/play.md) · [Contribute](CONTRIBUTING.md)"),
+                       "[Regole e fork](docs/play.md#italiano) · [Progetto](docs/design.it.md) · [Contribuisci](CONTRIBUTING.md)",
+                       "[Archive and weekly reports](town/README.md) · [Two timelines](docs/demo/README.md) · "
+                       "[Rules and forks](docs/play.md#english) · [Game design](docs/design.en.md) · [Contribute](CONTRIBUTING.md)"),
               f"ForkTown {__version__} · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)"]
     if "/" not in town.meta["repo"]:
         lines = lines[:-3] + [tr("[Archivio e settimane](town/README.md)", "[Archive and weeks](town/README.md)")]
-    return "\n\n".join(lines)
+    return "\n\n".join(heading + lines)
+
+
+def home(town):
+    """GitHub displays one README. Keep both editions visible from the repository root."""
+    stage = ("La fondazione / Founding the village" if town.founding
+             else f"Turno / Turn {town.state['turn'] + 1:02}")
+    links = "**[Italiano](#italiano) · [English](README.en.md)**"
+    issue = town.meta["foundation"]["register"] if town.founding else town.meta["poll"]
+    if issue:
+        action = "🎉 Iscriviti / Join the village" if town.founding else "🗳️ Vota / Vote"
+        links += f"  ·  **[{action}]({issue['url']})**"
+    return "\n\n".join([
+        "# ForkTown · " + stage, links,
+        front(town, "it", embedded=True), "---", front(town, "en", embedded=True),
+    ])
 
 
 def publish(town):
@@ -155,5 +177,5 @@ def publish(town):
     else:
         (folder / "valley.png").write_bytes(frame.read_bytes())
     write(folder / "README.md", archive(town))
-    write(town.root / "README.md", front(town, "it"))
+    write(town.root / "README.md", home(town))
     write(town.root / "README.en.md", front(town, "en"))

@@ -191,7 +191,7 @@ def _ballot(s):
     if s["joy"] < 35:
         return (("Il silenzio della piazza", "A silent square"),
                 ("Nessuno canta al pozzo. Ada propone una serata insieme.",
-                 "Nobody sings at the spring. Ada calls for a night together."),
+                 "Nobody sings at the well. Ada suggests an evening together."),
                 [Action("Raccontare leggende", "Tell legends", joy=9),
                  Action("Raccogliere fiori", "Pick flowers", joy=6, food=4),
                  Action("Accogliere i cantastorie", "Host travelling singers", joy=5, coins=3)])
