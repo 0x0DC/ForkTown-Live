@@ -8,6 +8,8 @@ A cooperative game on GitHub. Each day we choose how the village grows. Fork a p
 
 Ada brought bread. Nilo put up a sign with no name yet. Before we name this place, we need a community.
 
+**[🎉 Join the village →](https://github.com/0x0DC/ForkTown-Live/issues/1)**  ·  React with 🎉 on the opening post.
+
 **0/10** real players registered  ·  **0/5** trades filled
 
 From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.

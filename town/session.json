@@ -3,8 +3,13 @@
   "foundation": {
     "complete": false,
     "last_evening": null,
+    "opened_on": "2026-12-29",
     "players": 0,
-    "register": null
+    "register": {
+      "marker": "<!-- forktown:registration:v1:0x0DC/ForkTown-Live -->",
+      "number": 1,
+      "url": "https://github.com/0x0DC/ForkTown-Live/issues/1"
+    }
   },
   "idle": 0,
   "parent": null,

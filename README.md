@@ -8,6 +8,8 @@ Un gioco cooperativo su GitHub. Ogni giorno scegliamo insieme come far crescere 
 
 Ada ha portato il pane. Nilo ha piantato un cartello ancora senza nome. Prima di sceglierlo, serve una comunità.
 
+**[🎉 Iscriviti al borgo →](https://github.com/0x0DC/ForkTown-Live/issues/1)**  ·  Metti una 🎉 sul primo messaggio.
+
 **0/10** giocatori reali iscritti  ·  **0/5** mestieri coperti
 
 Dalle 21, ora di Roma, il borgo riconta le iscrizioni e accoglie un nuovo abitante a sera fino al quinto mestiere. Al primo controllo serale con entrambi i requisiti si apre il voto sul nome.
