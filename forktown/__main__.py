@@ -107,6 +107,8 @@ def show(town, lang):
             print(labels[0 if it else 2], "·", present if job in roles else pending)
         if phase["register"]:
             print("🎉", "Iscriviti al borgo" if it else "Join the village", phase["register"]["url"])
+            print("Premi 🎉 sotto il primo messaggio o sceglila dal menu della faccina. I commenti non contano."
+                  if it else "React with 🎉 under the opening post using the button or smiley menu. Comments do not count.")
     else:
         if town.state["turn"]:
             story = town.current["story"]

@@ -64,34 +64,47 @@ def evening(town, local: datetime):
     phase["complete"] = eligible(town.state, phase["players"])
 
 
+def signup_steps(lang, *, on_issue=False):
+    """Keep instructions consistent on the village page and the opening issue."""
+    if lang == "en":
+        where = "this opening post" if on_issue else "the opening post of the sign-up issue"
+        return (
+            f"1. Sign in to GitHub and scroll to the bottom of **{where}**.\n"
+            "2. **React with 🎉** using the button under the post, or choose 🎉 from the smiley menu.\n"
+            "3. If 🎉 is already highlighted for you, **you’re signed up**. Selecting it again cancels your sign-up.\n\n"
+            "**A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. "
+            "The README total updates at the next check."
+        )
+    where = "di questo messaggio" if on_issue else "del primo messaggio nella pagina di iscrizione"
+    return (
+        f"1. Accedi a GitHub e scorri fino alla fine **{where}**.\n"
+        "2. **Aggiungi la reazione 🎉**. Premi il pulsante 🎉 oppure scegli 🎉 dal menu della faccina.\n"
+        "3. Se 🎉 è già evidenziata per il tuo account, **sei iscritto**. Premendola di nuovo ritiri l’iscrizione.\n\n"
+        "**Scrivere 🎉 in un commento non ti iscrive.** Anche le reazioni alle risposte sono escluse. "
+        "Il totale nel README si aggiorna al controllo successivo."
+    )
+
+
 def registration(repo):
     marker = f"<!-- forktown:registration:v1:{repo} -->"
     title = "🏡 ForkTown · Join the founders / Unisciti ai fondatori"
     body = f"""{marker}
 
-**[Italiano](https://github.com/{repo}#readme) · [English](https://github.com/{repo}/blob/main/README.en.md)**
-
-**React with 🎉 on this post to join. · Per iscriverti aggiungi 🎉 a questo messaggio.**
-
 ## English
 
-Each personal GitHub account counts once. Remove your reaction to withdraw before voting opens. Comments and other reactions do not count.
-
-Each evening from **21:00 Europe/Rome** we check for **{MIN_PLAYERS} real players** and five trades assigned automatically to simulated residents. A farmer, carpenter, builder, scout and medic arrive one at a time. Players need not choose a job.
-
-Once both requirements are met, a separate naming ballot opens. This issue is for registration only. Reactions are visible on GitHub to people with access. The game saves only the total, without names or identifiers.
-
-[Track the settlement](https://github.com/{repo}/blob/main/README.en.md)
+{signup_steps("en", on_issue=True)}
 
 ## Italiano
 
-Usa un account personale. Puoi ritirarti rimuovendo la reazione prima dell’apertura del voto. Le altre reazioni e i commenti non contano.
+{signup_steps("it", on_issue=True)}
 
-Ogni sera dalle **21, ora di Roma**, controlliamo le iscrizioni. Servono **{MIN_PLAYERS} giocatori reali** e cinque mestieri assegnati automaticamente agli abitanti simulati. Il contadino, il falegname, il costruttore, l’esploratore e il medico arrivano uno alla volta. I partecipanti non devono scegliere un mestiere.
+---
 
-Quando entrambe le condizioni sono soddisfatte, si apre una nuova Issue per scegliere il nome. Questa pagina raccoglie solo iscrizioni. GitHub mostra le reazioni a chi ha accesso al repository. Il gioco conserva il totale, senza nomi o identificativi.
+**[Track the village](https://github.com/{repo}/blob/main/README.en.md)** · The naming vote opens in a separate issue at the first evening check with **{MIN_PLAYERS} players and all five trades**. Checks start at 21:00 Rome time. Each personal account counts once. Reactions are visible on GitHub. The game saves only the total.
 
-[Segui la fondazione](https://github.com/{repo}#readme)"""
+**[Segui il borgo](https://github.com/{repo}#readme)** · Al primo controllo serale con **{MIN_PLAYERS} giocatori e tutti e cinque i mestieri** si apre una nuova pagina per votare il nome. I controlli iniziano alle 21, ora di Roma. Ogni account personale conta una volta. Le reazioni sono visibili su GitHub. Il gioco salva solo il totale.
+
+**↓ React here with 🎉 · Aggiungi qui la reazione 🎉 ↓**"""
     return marker, title, body
 
 
@@ -113,8 +126,8 @@ def bulletin(town, lang):
                 "Ada brought bread. Nilo put up a sign with no name yet. "
                 "Before we name this place, we need a community.")]
     if enrolled:
-        lines.append(f"**[🎉 {tr('Iscriviti al borgo', 'Join the village')} →]({enrolled['url']})**  ·  " +
-                     tr("Metti una 🎉 sul primo messaggio.", "React with 🎉 on the opening post."))
+        lines += [f"**[🎉 {tr('Iscriviti al borgo', 'Join the village')} →]({enrolled['url']})**",
+                  signup_steps(lang)]
     count = sum(key in roles for key in JOBS)
     lines += [f"**{players}/{MIN_PLAYERS}** " + tr("giocatori reali iscritti", "real players registered") +
               f"  ·  **{count}/{len(JOBS)}** " + tr("mestieri coperti", "trades filled"),

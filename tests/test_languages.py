@@ -45,6 +45,23 @@ class Languages(unittest.TestCase):
         self.assertIn("## English", body)
         self.assertIn("/blob/main/README.en.md", body)
 
+    def test_sign_up_instructions_distinguish_reactions_from_comments(self):
+        t = self.town
+        t.meta["foundation"]["register"] = {"url":"https://example.org/join"}
+        publish(t)
+        marker, _, body = foundation.registration(t.meta["repo"])
+        self.assertTrue(body.startswith(marker + "\n"))
+        issue_en, issue_it = body.split("## Italiano")
+        main_it, main_en = self.read("README.md").split("## English")
+        for text in (main_it, issue_it):
+            for hint in ("🎉", "menu della faccina", "sei iscritto", "ritiri l’iscrizione",
+                         "commento non ti iscrive", "controllo successivo"):
+                self.assertIn(hint, text)
+        for text in (main_en, self.read("README.en.md"), issue_en):
+            for hint in ("🎉", "smiley menu", "you’re signed up", "cancels your sign-up",
+                         "comment containing 🎉", "next check"):
+                self.assertIn(hint, text)
+
     def test_single_bilingual_poll_and_newspaper_after_turn_seven(self):
         t = self.town
         for _ in foundation.JOBS:

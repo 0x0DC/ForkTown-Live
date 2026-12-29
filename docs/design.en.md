@@ -8,8 +8,9 @@ the market?”, you can fork the town from that very day and see where a differe
 
 ## Before the village gets a name
 
-Open **Join the village** in the [English README](../README.en.md) and react with 🎉
-on the opening post of the issue. Reactions are public. The game saves only the number
+Open **Join the village** in the [English README](../README.en.md). Under the opening
+post, click 🎉 or choose 🎉 from the smiley menu. Posting the emoji in a comment won’t sign you up.
+Reactions are public. The game saves only the number
 of distinct personal accounts that signed up. You can withdraw by removing your reaction
 before the first poll opens.
 

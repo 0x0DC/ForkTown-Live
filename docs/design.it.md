@@ -8,8 +8,9 @@ può ripartire dallo stesso giorno con un fork e vedere dove porta l’altra sce
 
 ## Prima di dare un nome al borgo
 
-Nel [README](../README.md) apri **Iscriviti al borgo** e aggiungi 🎉 al primo messaggio
-della Issue. Le reazioni sono pubbliche. Il gioco conserva il totale degli account personali
+Nel [README](../README.md) apri **Iscriviti al borgo**. Sotto il primo messaggio premi
+🎉 oppure scegli 🎉 dal menu della faccina. Scrivere l’emoji in un commento non vale come iscrizione.
+Le reazioni sono pubbliche. Il gioco conserva il totale degli account personali
 distinti. Puoi togliere la reazione per ritirarti prima che si apra la prima votazione.
 
 All’inizio nella valle vivono dieci abitanti simulati. Ogni sera ne arriva uno con sette

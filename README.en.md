@@ -8,7 +8,13 @@ A cooperative game on GitHub. Each day we choose how the village grows. Fork a p
 
 Ada brought bread. Nilo put up a sign with no name yet. Before we name this place, we need a community.
 
-**[🎉 Join the village →](https://github.com/0x0DC/ForkTown-Live/issues/1)**  ·  React with 🎉 on the opening post.
+**[🎉 Join the village →](https://github.com/0x0DC/ForkTown-Live/issues/1)**
+
+1. Sign in to GitHub and scroll to the bottom of **the opening post of the sign-up issue**.
+2. **React with 🎉** using the button under the post, or choose 🎉 from the smiley menu.
+3. If 🎉 is already highlighted for you, **you’re signed up**. Selecting it again cancels your sign-up.
+
+**A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. The README total updates at the next check.
 
 **0/10** real players registered  ·  **0/5** trades filled
 

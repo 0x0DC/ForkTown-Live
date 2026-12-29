@@ -10,7 +10,13 @@ Un gioco cooperativo su GitHub. Ogni giorno scegliamo insieme come far crescere 
 
 Ada ha portato il pane. Nilo ha piantato un cartello ancora senza nome. Prima di sceglierlo, serve una comunità.
 
-**[🎉 Iscriviti al borgo →](https://github.com/0x0DC/ForkTown-Live/issues/1)**  ·  Metti una 🎉 sul primo messaggio.
+**[🎉 Iscriviti al borgo →](https://github.com/0x0DC/ForkTown-Live/issues/1)**
+
+1. Accedi a GitHub e scorri fino alla fine **del primo messaggio nella pagina di iscrizione**.
+2. **Aggiungi la reazione 🎉**. Premi il pulsante 🎉 oppure scegli 🎉 dal menu della faccina.
+3. Se 🎉 è già evidenziata per il tuo account, **sei iscritto**. Premendola di nuovo ritiri l’iscrizione.
+
+**Scrivere 🎉 in un commento non ti iscrive.** Anche le reazioni alle risposte sono escluse. Il totale nel README si aggiorna al controllo successivo.
 
 **0/10** giocatori reali iscritti  ·  **0/5** mestieri coperti
 
@@ -48,7 +54,13 @@ A cooperative game on GitHub. Each day we choose how the village grows. Fork a p
 
 Ada brought bread. Nilo put up a sign with no name yet. Before we name this place, we need a community.
 
-**[🎉 Join the village →](https://github.com/0x0DC/ForkTown-Live/issues/1)**  ·  React with 🎉 on the opening post.
+**[🎉 Join the village →](https://github.com/0x0DC/ForkTown-Live/issues/1)**
+
+1. Sign in to GitHub and scroll to the bottom of **the opening post of the sign-up issue**.
+2. **React with 🎉** using the button under the post, or choose 🎉 from the smiley menu.
+3. If 🎉 is already highlighted for you, **you’re signed up**. Selecting it again cancels your sign-up.
+
+**A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. The README total updates at the next check.
 
 **0/10** real players registered  ·  **0/5** trades filled
 

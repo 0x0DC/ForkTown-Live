@@ -8,9 +8,11 @@
 
 ### Entra nel borgo
 
-1. Apri **Iscriviti al borgo** nel [README](../README.md).
-2. Aggiungi 🎉 al **primo messaggio della Issue**. Puoi ritirarti togliendo la reazione prima del primo voto.
-3. Torna al README per seguire le iscrizioni e gli arrivi sulla mappa. Il conteggio si aggiorna al controllo successivo.
+1. Accedi a GitHub e apri **Iscriviti al borgo** nel [README](../README.md).
+2. Sotto il **primo messaggio**, premi il pulsante 🎉. Se manca, apri il menu della faccina e scegli 🎉.
+3. Quando 🎉 è evidenziata per il tuo account, **sei iscritto**. Premendola di nuovo ritiri l’iscrizione. Il totale nel README si aggiorna al controllo successivo.
+
+**Scrivere 🎉 in un commento non ti iscrive.** Se l’hai già scritto, puoi lasciare il commento e aggiungere la reazione al messaggio iniziale. Le reazioni alle risposte non contano.
 
 Conta una 🎉 per account GitHub personale. Stelle, commenti, bot e altre reazioni sono esclusi.
 Le reazioni su GitHub sono pubbliche. Il gioco salva soltanto i totali.
@@ -62,9 +64,11 @@ sono facoltativi. Ogni giocatore ha sempre un voto.
 
 ### Join the village
 
-1. Open **Join the village** in the [English README](../README.en.md).
-2. React with 🎉 on the **opening post of the issue**. Remove the reaction to withdraw before voting starts.
-3. Check the README for new arrivals and the sign-up count. Totals refresh at the next check.
+1. Sign in to GitHub and open **Join the village** in the [English README](../README.en.md).
+2. Under the **opening post**, click or tap the 🎉 button. If it’s missing, open the smiley menu and choose 🎉.
+3. If 🎉 is highlighted for you, **you’re signed up**. Selecting it again cancels your sign-up. The README total updates at the next check.
+
+**A comment containing 🎉 won’t register you.** If you already posted one, you can leave it there and add the reaction to the opening post. Reactions on replies don’t count.
 
 Each personal GitHub account counts once. Stars, comments, bots and other reactions
 do not count. GitHub reactions are public. The game saves only aggregate totals.
