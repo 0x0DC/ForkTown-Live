@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "foundation": {
+    "complete": false,
+    "last_evening": null,
+    "players": 0,
+    "register": null
+  },
+  "idle": 0,
+  "parent": null,
+  "poll": null,
+  "previous": null,
+  "repo": "0x0DC/ForkTown-Live",
+  "round": 1,
+  "turn": 0
+}

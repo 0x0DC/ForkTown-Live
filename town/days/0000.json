@@ -1,0 +1,68 @@
+{
+  "offer": {
+    "hint": {
+      "en": "Ada has painted our first sign. For now it says “Here”.",
+      "it": "Ada ha già dipinto la prima insegna. Per ora dice «Qui»."
+    },
+    "options": [
+      {
+        "building": null,
+        "effect": {
+          "en": "Town name",
+          "it": "Nome sulla mappa"
+        },
+        "label": {
+          "en": "Rivafoglia",
+          "it": "Rivafoglia"
+        }
+      },
+      {
+        "building": null,
+        "effect": {
+          "en": "Town name",
+          "it": "Nome sulla mappa"
+        },
+        "label": {
+          "en": "Ponteluna",
+          "it": "Ponteluna"
+        }
+      },
+      {
+        "building": null,
+        "effect": {
+          "en": "Town name",
+          "it": "Nome sulla mappa"
+        },
+        "label": {
+          "en": "Valleoca",
+          "it": "Valleoca"
+        }
+      }
+    ],
+    "title": {
+      "en": "What shall we call our village?",
+      "it": "Che nome diamo al borgo?"
+    }
+  },
+  "state": {
+    "baseline": {
+      "coins": 12,
+      "food": 70,
+      "joy": 64,
+      "population": 10,
+      "wood": 33
+    },
+    "buildings": [],
+    "coins": 12,
+    "food": 70,
+    "joy": 64,
+    "law": null,
+    "name": "ForkTown",
+    "population": 10,
+    "ruins": false,
+    "season": "spring",
+    "shortages": 0,
+    "turn": 0,
+    "wood": 33
+  }
+}

@@ -1,0 +1,159 @@
+"""Bilingual publications, generated only from the saved town and aggregate votes."""
+from __future__ import annotations
+
+from . import __version__, art, foundation
+from .town import write
+
+MARKS = ("👍", "❤️", "🚀")
+FIELDS = ("population", "food", "wood", "coins", "joy")
+IT = ("Abitanti", "Cibo", "Legname", "Monete", "Felicità")
+EN = ("People", "Food", "Wood", "Coins", "Joy")
+SEASONS = {"spring": ("Primavera", "Spring"), "summer": ("Estate", "Summer"),
+           "autumn": ("Autunno", "Autumn"), "winter": ("Inverno", "Winter")}
+
+
+def display(state, lang, before=None):
+    labels = IT if lang == "it" else EN
+    values = []
+    for field, label in zip(FIELDS, labels):
+        delta = state[field] - before[field] if before else 0
+        diff = f" ({delta:+})" if delta else ""
+        values.append(f"{label} **{state[field]}**{diff}")
+    return " · ".join(values)
+
+
+def options(offer, lang):
+    return "\n\n".join(f"{mark} **{item['label'][lang]}**  ·  {item['effect'][lang]}"
+                       for mark, item in zip(MARKS, offer["options"]))
+
+
+def ballot_text(town, deadline, marker, image):
+    offer = town.current["offer"]
+    day = town.state["turn"] + 1
+    title = f"🗳️ {town.state['name']} · {day:02d} · {offer['title']['it']}"
+    lines = [marker,
+             "**Una sola reazione a questo messaggio.** Puoi cambiarla fino allo scrutinio. "
+             "Più scelte annullano il voto.\n\n"
+             "**React once to this post.** Remove your old reaction before the count to switch. "
+             "Multiple choices invalidate your vote.",
+             "📅 " + deadline + " · Europe/Rome · Chiusura prevista / Target close"
+             if not town.paused else "⏸ Pausa · Vota per riprendere / Vote to resume at the next check"]
+    for lang in ("it", "en"):
+        lines += ["## " + offer["title"][lang], offer["hint"][lang], options(offer, lang),
+                  display(town.state, lang)]
+    lines += [f"![Valle / Valley]({image})", f"Sorteggio / Tie seed · `{town.seed}`"]
+    return title, "\n\n".join(lines)
+
+
+def report(town, n):
+    day = town.day(n)
+    before = town.day(n-1)
+    result = day["ballot"]
+    choice = result["choice"]
+    story = day["story"]
+    s = day["state"]
+    sections = [f"# {s['name']} · {n:02d}", f"[Archivio / Archive](../README.md) · [JSON]({n:04}.json)"]
+    for lang in ("it", "en"):
+        winner = (("Nessuna scelta" if lang == "it" else "No decision") if choice is None
+                  else MARKS[choice] + " " + before["offer"]["options"][choice]["label"][lang])
+        sections += ["## " + story["title"][lang], story["body"][lang],
+                     before["offer"]["title"][lang] + " → **" + winner + "**",
+                     display(s, lang, before["state"])]
+        if lang == "it":
+            sections += [f"![Mappa del turno {n} / Turn {n}]({n:04}.png)"]
+    sections += ["## Urne / Ballot", options(before["offer"], "it"), options(before["offer"], "en"),
+                 " · ".join(f"{m} {v}" for m, v in zip(MARKS, result["counts"]))
+                 + f" · Nulle / Invalid {result['invalid']}"]
+    if result["draw"]:
+        sections += [f"Sorteggio verificabile / Reproducible draw · SHA-256 of `{result['draw']}`"
+                     " · SHA-256 mod N · 👍 ❤️ 🚀"]
+    if day["poll"]:
+        sections += [f"[Votazione / Poll]({day['poll']['url']}) · {day['closed_at']}"]
+    return "\n\n".join(sections)
+
+
+def archive(town):
+    n = town.state["turn"]
+    lines = ["# Archivio · Archive", "[ForkTown](../README.md) · [English](../README.en.md)",
+             "[Fondazione / Foundation](days/0000.png)"]
+    for end in range((n+6)//7*7, 0, -7):
+        start = end - 6
+        stop = min(end, n)
+        lines.append(f"## {start:02} → {stop:02}")
+        if end == stop:
+            last = town.day(stop)["state"]
+            first = town.day(start-1)["state"]
+            lines += ["**La settimana / Week in review**", display(last, "it", first),
+                      display(last, "en", first)]
+        rows = []
+        for i in range(stop, start-1, -1):
+            story = town.day(i)["story"]["title"]
+            rows.append(f"- [{i:02} · {story['it']} / {story['en']}](days/{i:04}.md)")
+        lines.append("\n".join(rows))
+    return "\n\n".join(lines)
+
+
+def front(town, lang):
+    s, offer, poll = town.state, town.current["offer"], town.meta["poll"]
+    it = lang == "it"
+    def tr(a, b):
+        return a if it else b
+    n = s["turn"]
+    lines = [f"# ForkTown · {tr('Turno', 'Turn')} {n+1:02}",
+             tr("[English](README.en.md)", "[Italiano](README.md)")
+             + f"  ·  **{s['name']}**  ·  " + SEASONS[s["season"]][int(not it)],
+             "### " + offer["title"][lang], offer["hint"][lang]]
+    if poll:
+        lines += [f"**[🗳️ {tr('Vota su GitHub', 'Vote on GitHub')} →]({poll['url']})**  ·  "
+                  + (tr("In pausa, vota per ripartire", "Paused, vote to resume") if town.paused
+                     else tr("Chiusura prevista", "Target close") + " " + poll["deadline"] + " · Europe/Rome")]
+    else:
+        lines += [tr("Votazione in preparazione.", "Preparing the next ballot.")
+                  if "/" in town.meta["repo"] else tr("Simulazione locale", "Local simulation")]
+    lines += [options(offer, lang)]
+    if poll:
+        lines += [tr("Scegli una sola reazione sul messaggio iniziale. Puoi cambiarla prima della chiusura.",
+                     "Leave a single reaction on the opening post. You can change it until the vote closes.")]
+    lines += [tr("![La valle di ForkTown](town/valley.png)", "![ForkTown valley](town/valley.png)")]
+    if any(item.get("building") for item in offer["options"]):
+        lines += [tr("*Il lotto evidenziato ospiterà l’opera scelta.*",
+                     "*The highlighted plot is reserved for the winning project.*")]
+    lines += [display(s, lang, town.day(n-1)["state"] if n else None)]
+    if town.founding:
+        lines = foundation.bulletin(town, lang) + [display(s, lang)]
+    elif n:
+        news = town.current["story"]
+        lines += ["## " + tr("La voce del borgo", "The Valley Post"),
+                  f"**[{news['title'][lang]}](town/days/{n:04}.md)**", news["body"][lang]]
+    else:
+        lines += [tr("Il borgo è pronto. Scegliamo il nome e scriviamo insieme la sua storia.",
+                     "The village is ready. Let’s name it and write its story together.")]
+    if town.meta["parent"]:
+        parent = town.meta["parent"]
+        lines += [tr("Bivio", "Branched from") + f" · {parent['repo']} · {parent['turn']:02}"]
+    lines += ["---", tr("[Archivio e settimane](town/README.md) · [Due città, un bivio](docs/demo/README.md) · "
+                       "[Regole e fork](docs/play.md) · [Contribuisci](CONTRIBUTING.md)",
+                       "[Archive and weeks](town/README.md) · [Two timelines](docs/demo/README.md) · "
+                       "[Rules and forks](docs/play.md) · [Contribute](CONTRIBUTING.md)"),
+              f"ForkTown {__version__} · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)"]
+    if "/" not in town.meta["repo"]:
+        lines = lines[:-3] + [tr("[Archivio e settimane](town/README.md)", "[Archive and weeks](town/README.md)")]
+    return "\n\n".join(lines)
+
+
+def publish(town):
+    n = town.state["turn"]
+    folder = town.folder
+    frame = folder / f"days/{n:04}.png"
+    if not frame.exists() or n == 0:
+        art.render(town.state).save(frame)
+    if n:
+        write(folder / f"days/{n:04}.md", report(town, n))
+    preview = any(item.get("building") for item in town.current["offer"]["options"])
+    if preview:
+        art.render(town.state, preview=True).save(folder / "valley.png")
+    else:
+        (folder / "valley.png").write_bytes(frame.read_bytes())
+    write(folder / "README.md", archive(town))
+    write(town.root / "README.md", front(town, "it"))
+    write(town.root / "README.en.md", front(town, "en"))
