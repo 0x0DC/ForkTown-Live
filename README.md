@@ -18,7 +18,7 @@ Ada ha portato il pane. Nilo ha piantato un cartello ancora senza nome. Prima di
 
 **Scrivere 🎉 in un commento non ti iscrive.** Anche le reazioni alle risposte sono escluse. Il totale nel README si aggiorna al controllo successivo.
 
-**1/10** giocatori reali iscritti  ·  **0/5** mestieri coperti
+**1/10** giocatori reali iscritti  ·  **1/5** mestieri coperti
 
 Dalle 21, ora di Roma, il borgo riconta le iscrizioni e accoglie un nuovo abitante a sera fino al quinto mestiere. Al primo controllo serale con entrambi i requisiti si apre il voto sul nome.
 
@@ -30,13 +30,13 @@ Ogni nuovo abitante porta sette razioni. Il cibo resta al sicuro fino al primo t
 
 | Mestiere | Compito | Stato |
 |---|---|---|
-| Contadino | Coltiva la terra e prepara i raccolti. | In arrivo |
+| Contadino | Coltiva la terra e prepara i raccolti. | Presente |
 | Falegname | Prepara le assi per le nuove case. | In arrivo |
 | Costruttore | Costruisce un rifugio per chi arriva. | In arrivo |
 | Esploratore | Segna i sentieri sicuri della valle. | In arrivo |
 | Medico | Apre il primo presidio di cura. | In arrivo |
 
-Abitanti **10** · Cibo **70** · Legname **33** · Monete **12** · Felicità **64**
+Abitanti **11** · Cibo **77** · Legname **33** · Monete **12** · Felicità **64**
 
 ---
 
@@ -62,7 +62,7 @@ Ada brought bread. Nilo put up a sign with no name yet. Before we name this plac
 
 **A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. The README total updates at the next check.
 
-**1/10** real players registered  ·  **0/5** trades filled
+**1/10** real players registered  ·  **1/5** trades filled
 
 From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.
 
@@ -74,13 +74,13 @@ Each arrival brings seven rations. Food stays untouched until the first turn. Si
 
 | Trade | Duty | Status |
 |---|---|---|
-| Farmer | Tends the fields and prepares the harvest. | Expected |
+| Farmer | Tends the fields and prepares the harvest. | Here |
 | Carpenter | Cuts planks for new homes. | Expected |
 | Builder | Builds shelter for new arrivals. | Expected |
 | Scout | Marks safe trails across the valley. | Expected |
 | Medic | Opens the first aid station. | Expected |
 
-People **10** · Food **70** · Wood **33** · Coins **12** · Happiness **64**
+People **11** · Food **77** · Wood **33** · Coins **12** · Happiness **64**
 
 ---
 
