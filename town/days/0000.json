@@ -47,21 +47,22 @@
   "state": {
     "baseline": {
       "coins": 12,
-      "food": 77,
+      "food": 84,
       "joy": 64,
-      "population": 11,
+      "population": 12,
       "wood": 33
     },
     "buildings": [],
     "coins": 12,
-    "food": 77,
-    "founding_population": 11,
+    "food": 84,
+    "founding_population": 12,
     "joy": 64,
     "law": null,
     "name": "ForkTown",
-    "population": 11,
+    "population": 12,
     "roles": [
-      "farmer"
+      "farmer",
+      "carpenter"
     ],
     "ruins": false,
     "season": "spring",
