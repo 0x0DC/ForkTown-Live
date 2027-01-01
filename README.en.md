@@ -16,7 +16,7 @@ Ada brought bread. Nilo put up a sign with no name yet. Before we name this plac
 
 **A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. The README total updates at the next check.
 
-**1/10** real players registered  ·  **3/5** trades filled
+**2/10** real players registered  ·  **3/5** trades filled
 
 From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.
 
