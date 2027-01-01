@@ -1,10 +1,18 @@
 # ForkTown · Come nasce una città
 
-**Beta pubblica v0.4.0** · [English](design.en.md) · [Gioca su ForkTown-Live](https://github.com/0x0DC/ForkTown-Live) · [Regole in italiano e inglese](play.md) · [Contribuisci](../CONTRIBUTING.md)
+**Beta pubblica v0.5.0** · [English](design.en.md) · [Gioca su ForkTown-Live](https://github.com/0x0DC/ForkTown-Live) · [Regole in italiano e inglese](play.md) · [Contribuisci](../CONTRIBUTING.md)
 
 Sull’ultimo prato vicino al fiume c’è posto per un orto, un mercato o un parco.
 La comunità sceglie una sola opera. Chi si chiede «E se avessimo scelto il mercato?»
 può ripartire dallo stesso giorno con un fork e vedere dove porta l’altra scelta.
+
+## Una luce sul ponte
+
+Sulla [mappa interattiva del borgo pubblico](https://0x0dc.github.io/ForkTown-Live/)
+Ada accoglie chiunque passi sul ponte. Durante la fondazione ogni iscritto accende una
+lanterna senza nome, fino a dieci. Dall’undicesimo si aggiunge una corona di stelle.
+Il conteggio è previsto ogni mezz’ora circa e può subire ritardi. La luce cambia con l’ora
+di Roma. Esplorare le case, la bacheca, il campanile o gli animali lascia intatta la partita.
 
 ## Prima di dare un nome al borgo
 
@@ -36,7 +44,7 @@ risorse né voti.
 
 ## Una sera nella valle
 
-I controlli iniziano alle **21:00, ora di Roma**. Durante la fondazione o la pausa si può
+I controlli serali iniziano alle **21:00, ora di Roma**. Durante la fondazione o la pausa si può
 recuperare la sera precedente fino alle **06:00 escluse**. Ripetere il controllo per la stessa
 sera non porta un secondo abitante. Le giornate perse non vengono simulate in blocco.
 
@@ -92,7 +100,7 @@ I numeri permettono di indicare una regola precisa quando si propone una modific
 
 | N. | Tema | Regola o obiettivo |
 | --- | --- | --- |
-| 25 | Accesso | Si gioca dal README e dalle Issue. Il sito esplorabile è un’idea per il futuro. |
+| 25 | Accesso | Chiunque può esplorare la mappa pubblica. Iscrizioni, proposte e votazioni si svolgono nelle Issue di GitHub. |
 | 26 | Stile | La mappa in pixel art cambia colore con le stagioni. |
 | 27 | Territorio | La valle offre otto terreni per dodici opere possibili. |
 | 28 | Telefono | Il dilemma, la spiegazione e il collegamento al voto precedono la mappa. |

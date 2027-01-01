@@ -1,10 +1,23 @@
 # ForkTown · Come si gioca / How to play
 
-**Beta pubblica / Public beta · v0.4.0** · [0x0DC/ForkTown-Live](https://github.com/0x0DC/ForkTown-Live)
+**Beta pubblica / Public beta · v0.5.0** · [0x0DC/ForkTown-Live](https://github.com/0x0DC/ForkTown-Live)
 
 [Italiano](#italiano) · [English](#english) · [Due città, un bivio / Two timelines](demo/README.md) · [Progetto](design.it.md) · [Game design](design.en.md) · [Contribuisci / Contribute](../CONTRIBUTING.md)
 
 ## Italiano
+
+### Esplora la valle
+
+Apri la [mappa interattiva di ForkTown-Live](https://0x0dc.github.io/ForkTown-Live/).
+Tocca il ponte per ricevere il saluto di Ada, le case per conoscere gli abitanti
+o il seme accanto al cartello rosso per seguirne la crescita. Puoi controllare le scorte,
+scoprire i mestieri e leggere le ultime notizie con la loro data. La luce segue l’ora di Roma.
+La visita lascia la partita invariata. Per iscriverti, proporre un’idea o votare, segui i link a GitHub.
+
+Durante la fondazione del borgo pubblico, GitHub controlla le iscrizioni ogni 30 minuti circa,
+con possibili ritardi. Si accende una lanterna per iscritto fino a dieci, poi compare anche una
+corona di stelle. Le lanterne mostrano il totale senza nomi. Ada saluta tutti i visitatori.
+Per verificare la tua iscrizione, controlla la reazione 🎉 come indicato qui sotto.
 
 ### Entra nel borgo
 
@@ -50,7 +63,7 @@ Apri **Vota su GitHub** dal README. Sul primo messaggio della votazione scegli *
 reazione fra 👍, ❤️ e 🚀. Per cambiare idea, togli la precedente. Due o tre scelte annullano
 la scheda. Italiano e inglese condividono la stessa votazione.
 
-I controlli iniziano alle **21:00, ora di Roma**. Per la fondazione e la ripresa dalla pausa,
+I controlli serali iniziano alle **21:00, ora di Roma**. Per la fondazione e la ripresa dalla pausa,
 la sera precedente si può recuperare una volta fino alle **06:00 escluse**. Le votazioni
 ordinarie scadute si scrutinano alla prima esecuzione utile, anche più tardi.
 Non si recuperano più turni insieme.
@@ -79,6 +92,19 @@ sono facoltativi. Ogni giocatore ha sempre un voto.
 ## English
 
 [Play in English](../README.en.md) · [Game design](design.en.md) · [Compare two towns](demo/README.en.md)
+
+### Explore the valley
+
+Open the [interactive map of ForkTown-Live](https://0x0dc.github.io/ForkTown-Live/?lang=en).
+Tap the bridge for a welcome from Ada, the houses to meet the residents or the seed by the
+red sign to follow its growth. Check supplies, discover trades and see when the latest news broke.
+Daylight follows Rome time. Exploring leaves the game unchanged. Follow the links to GitHub
+to sign up, suggest an idea or vote.
+
+During founding in the public village, GitHub checks sign-ups roughly every 30 minutes.
+Updates may be delayed. One lantern lights up per player up to ten. A ring of stars appears
+when eleven or more players sign up. The lanterns show a count without names. Ada greets
+everyone who visits. To check your own sign-up, look for the 🎉 reaction as described below.
 
 ### Join the village
 
@@ -123,7 +149,7 @@ Open **Vote on GitHub** from the README. Choose **one** reaction on the opening 
 either 👍, ❤️ or 🚀. Remove the old reaction to switch. Two or three choices invalidate
 the ballot. Both languages share one poll.
 
-Checks start at **21:00 in Rome**. During founding or a pause, a delayed run can recover
+Evening checks start at **21:00 in Rome**. During founding or a pause, a delayed run can recover
 the previous evening once, up to but **not including 06:00**. Overdue regular polls
 are counted at the next run, even after 06:00. Missed turns never run in bulk.
 

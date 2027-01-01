@@ -1,10 +1,19 @@
 # ForkTown · How a town takes shape
 
-**Public beta v0.4.0** · [Italiano](design.it.md) · [Play in English](../README.en.md) · [How to play](play.md#english) · [Contribute](../CONTRIBUTING.md)
+**Public beta v0.5.0** · [Italiano](design.it.md) · [Play in English](../README.en.md) · [How to play](play.md#english) · [Contribute](../CONTRIBUTING.md)
 
 The last meadow by the river has room for a garden, a market or a park.
 The community can choose just one. If you find yourself wondering “What if we’d picked
 the market?”, you can fork the town from that very day and see where a different choice leads.
+
+## A light on the bridge
+
+On the [interactive map of the public village](https://0x0dc.github.io/ForkTown-Live/?lang=en),
+Ada welcomes everyone who crosses the bridge. During founding, one lantern lights up per
+registered player up to ten, without displaying any names. A ring of stars appears when
+eleven or more players sign up. Sign-up checks run about every half hour and may be delayed.
+Daylight follows Rome time. Exploring the houses, noticeboard, bell tower or animals leaves
+the game unchanged.
 
 ## Before the village gets a name
 
@@ -37,7 +46,7 @@ grows and flowers without using any resources or votes.
 
 ## An evening in the valley
 
-Checks start at **21:00 Rome time**. During founding or a pause, the game can retry
+Evening checks start at **21:00 Rome time**. During founding or a pause, the game can retry
 the previous evening’s check until **just before 06:00**. Repeating a check for the same
 evening never adds a second resident. The game never plays through several missed days at once.
 
@@ -93,7 +102,7 @@ When proposing a change, you can refer to a specific rule by number.
 
 | No. | Topic | Rule or goal |
 | --- | --- | --- |
-| 25 | Access | Players use the README and GitHub issues. An interactive website is an idea for a future release. |
+| 25 | Access | Anyone can explore the public map. Players sign up, propose ideas and vote in GitHub issues. |
 | 26 | Art | The pixel art map changes colour with the seasons. |
 | 27 | Land | The valley has eight building plots and twelve possible projects. |
 | 28 | Mobile | The daily question, explanation and voting link appear above the map. |

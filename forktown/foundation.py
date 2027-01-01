@@ -7,6 +7,8 @@ from . import proposals
 
 MIN_PLAYERS = 10
 JOIN = "hooray"
+LIVE_REPO = "0x0DC/ForkTown-Live"
+LIVE_MAP = "https://0x0dc.github.io/ForkTown-Live/"
 # Key, Italian profession and duty, English profession and duty. Order of arrival matters.
 JOBS = {
     "farmer": ("Contadino", "Coltiva la terra e prepara i raccolti.",
@@ -20,6 +22,16 @@ JOBS = {
     "medic": ("Medico", "Apre il primo presidio di cura.",
               "Medic", "Opens the first aid station."),
 }
+
+
+def is_live(repo):
+    return repo.casefold() == LIVE_REPO.casefold()
+
+
+def map_link(lang):
+    if lang == "en":
+        return f"**[🗺️ Explore the interactive map]({LIVE_MAP}?lang=en)**"
+    return f"**[🗺️ Esplora la mappa interattiva]({LIVE_MAP})**"
 
 
 def new():
@@ -92,6 +104,7 @@ def signup_steps(lang, *, on_issue=False):
 def registration(repo):
     marker = f"<!-- forktown:registration:v1:{repo} -->"
     title = "🏡 ForkTown · Join the founders / Unisciti ai fondatori"
+    maps = f"{map_link('en')} · {map_link('it')}\n\n" if is_live(repo) else ""
     body = f"""{marker}
 
 ## English
@@ -108,7 +121,7 @@ def registration(repo):
 
 **[Segui il borgo](https://github.com/{repo}#readme)** · Al primo controllo serale con **{MIN_PLAYERS} giocatori e tutti e cinque i mestieri** si apre una nuova pagina per votare il nome. I controlli iniziano alle 21, ora di Roma. Ogni account personale conta una volta. Le reazioni sono visibili su GitHub. Il gioco salva solo il totale.
 
-**↓ React here with 🎉 · Aggiungi qui la reazione 🎉 ↓**"""
+{maps}**↓ React here with 🎉 · Aggiungi qui la reazione 🎉 ↓**"""
     return marker, title, body
 
 
@@ -133,6 +146,13 @@ def bulletin(town, lang):
         lines += [f"**[🎉 {tr('Iscriviti al borgo', 'Join the village')} →]({enrolled['url']})**",
                   signup_steps(lang)]
     count = sum(key in roles for key in JOBS)
+    if is_live(town.meta["repo"]):
+        lines += [tr("Ada ti aspetta sul ponte. Sulla mappa si accende una lanterna per iscritto, "
+                     "senza nomi, fino a dieci. Dall’undicesimo appare anche una corona di stelle. "
+                     "Il conteggio è previsto ogni 30 minuti circa, con possibili ritardi.",
+                     "Ada welcomes everyone at the bridge. The map shows one lantern per player up to ten, "
+                     "with no names attached. A ring of stars appears when eleven or more players sign up. "
+                     "We check sign-ups about every 30 minutes. Updates may be delayed.")]
     lines += [f"**{players}/{MIN_PLAYERS}** " + tr("giocatori reali iscritti", "real players registered") +
               f"  ·  **{count}/{len(JOBS)}** " + tr("mestieri coperti", "trades filled"),
               tr("Dalle 21, ora di Roma, il borgo riconta le iscrizioni e accoglie un nuovo abitante "

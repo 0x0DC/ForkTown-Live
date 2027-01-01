@@ -54,3 +54,28 @@ Run `python -m unittest discover -v` and `python -m forktown demo .demo/review` 
 after [setup](docs/play.md). Only change a live offer between rounds. When updating a fork,
 bring in code and assets independently of the parent’s `town/` and generated README files.
 Never check in tokens, raw reaction lists or user identifiers.
+
+### Mappa interattiva / Interactive map
+
+La pagina usa solo il salvataggio pubblico e le sue modifiche su Git, senza API dal browser
+o dati dei profili. Il flusso **ForkTown map** pubblica su Pages dopo un cambio del codice
+o del borgo. I controlli delle iscrizioni a totale invariato lasciano la pagina com’è.
+
+The page reads a static snapshot of the public village and its recent Git history.
+No profiles or tokens are sent to the browser. The **ForkTown map** workflow updates
+Pages when code or game data changes. An unchanged headcount causes no new deployment.
+
+Da un clone completo di ForkTown-Live, con una cartella di uscita vuota /
+From a full ForkTown-Live clone with an empty output directory:
+
+```sh
+python -m forktown.web .demo/map
+python -m http.server 8000 --bind 127.0.0.1 --directory .demo/map
+```
+
+Test facoltativi da un secondo terminale, con Playwright, Chrome e WebKit installati /
+Optional tests in another terminal with Playwright, Chrome and WebKit installed:
+
+```sh
+node tests/map.cjs
+```

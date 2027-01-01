@@ -105,12 +105,15 @@ def gather(town, api, now, action, persist):
         opened = datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) if issue.get("created_at") else now
         phase["opened_on"] = opened.astimezone(ROME).date().isoformat()
         phase["register"] = dict(number=issue["number"], url=issue["html_url"], marker=marker)
-    phase["players"] = registrations(api.snapshot(phase["register"]))
+    players = registrations(api.snapshot(phase["register"]))
+    if action == "count" and players == phase["players"]:
+        return
+    phase["players"] = players
     if action == "daily":
         foundation.evening(town, now.astimezone(ROME))
     town.commit()
     # Persist readiness before retiring the registration. A retry can open the same vote.
-    persist(town, "Update settlement and founder count")
+    persist(town, "Refresh founder count" if action == "count" else "Update settlement and founder count")
     print("Founders", phase["players"], "trades", len(town.state.get("roles", [])))
 
 
@@ -126,11 +129,17 @@ def sync(town, api, now, action="sync", expected="", reason="", persist=checkpoi
         town.branch(int(expected), repo)
     elif action == "activate":
         raise ValueError("Only a new fork may be activated")
+    if action == "count":
+        # A delayed recount must never create a register or resume an interrupted ballot.
+        phase = town.meta.get("foundation")
+        if (not foundation.is_live(repo) or not town.founding or phase["complete"]
+                or not phase["register"] or town.meta["poll"] is not None or api.private()):
+            return
     if town.current["offer"] != engine.offer(town.state):
         raise ValueError("The live ballot is pinned to different rules. Restore the rules before publishing.")
     if town.founding:
         gather(town, api, now, action, persist)
-        if town.founding:
+        if action == "count" or town.founding:
             return
     if proposals.first_bloom(town, now.astimezone(ROME).date()):
         town.commit()

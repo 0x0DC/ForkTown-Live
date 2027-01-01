@@ -2,6 +2,8 @@
 
 [Italiano](README.md#italiano)
 
+**[🗺️ Explore the interactive map](https://0x0dc.github.io/ForkTown-Live/?lang=en)**
+
 A cooperative game on GitHub. Each day we choose how the village grows. Fork a past decision to explore a different future.
 
 ### A place in the valley
@@ -15,6 +17,8 @@ Ada brought bread. Nilo put up a sign with no name yet. Before we name this plac
 3. If 🎉 is already highlighted for you, **you’re signed up**. Selecting it again cancels your sign-up.
 
 **A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. The README total updates at the next check.
+
+Ada welcomes everyone at the bridge. The map shows one lantern per player up to ten, with no names attached. A ring of stars appears when eleven or more players sign up. We check sign-ups about every 30 minutes. Updates may be delayed.
 
 **2/10** real players registered  ·  **3/5** trades filled
 
@@ -52,4 +56,4 @@ Suggest an event, a building project or a rule, even before the village has a na
 
 [Archive and weekly reports](town/README.en.md) · [Two timelines](docs/demo/README.en.md) · [Rules and forks](docs/play.md#english) · [Game design](docs/design.en.md) · [Contribute](CONTRIBUTING.md)
 
-ForkTown 0.4.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)
+ForkTown 0.5.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)

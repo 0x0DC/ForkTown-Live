@@ -133,6 +133,8 @@ def front(town, lang, *, embedded=False):
              f"{tr('Turno', 'Turn')} {n+1:02}")
     heading = (["## " + tr("Italiano", "English")] if embedded else
                ["# ForkTown · " + stage, tr("[English](README.en.md)", "[Italiano](README.md#italiano)")])
+    if foundation.is_live(town.meta["repo"]):
+        heading.append(foundation.map_link(lang))
     season = engine.SEASONS[(n // 7) % len(engine.SEASONS)]
     lines = [f"**{s['name']}**  ·  " + SEASONS[season][int(not it)],
              "### " + offer["title"][lang], offer["hint"][lang]]
