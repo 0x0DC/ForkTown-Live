@@ -59,6 +59,11 @@
     "joy": 64,
     "law": null,
     "name": "ForkTown",
+    "new_year_tree": {
+      "planted_on": "2027-01-01",
+      "proposal": "https://github.com/0x0DC/ForkTown-Live/issues/2",
+      "stage": "seed"
+    },
     "population": 13,
     "roles": [
       "farmer",

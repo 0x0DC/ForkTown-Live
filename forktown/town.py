@@ -10,7 +10,7 @@ from pathlib import Path
 from shutil import copy2
 from zoneinfo import ZoneInfo
 
-from . import engine, foundation
+from . import engine, foundation, proposals
 
 REACTIONS = ("+1", "heart", "rocket")
 ROME = ZoneInfo("Europe/Rome")
@@ -151,13 +151,14 @@ class Town:
             return False
         if engine.offer(self.state) != self.current["offer"]:
             raise ValueError("Rules changed while a vote was open")
-        after, story = engine.advance(self.state, result["choice"])
+        after, story = engine.advance(proposals.scene(self), result["choice"])
         if after["turn"] != expected:
             raise ValueError("Engine advanced an unexpected number of days")
         record = {"state": after, "story": story, "ballot": result,
                   "poll": self.meta["poll"], "closed_at": closed_at,
                   "offer": engine.offer(after)}
         save(self.folder / f"days/{expected:04}.json", record)
+        self.meta.pop("first_bloom", None)
         self.meta.update(turn=expected, idle=0 if any(counts) else self.meta["idle"] + 1,
                          previous=self.meta["poll"], poll=None, round=1)
         self.commit()

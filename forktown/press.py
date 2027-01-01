@@ -1,7 +1,7 @@
 """Bilingual publications, generated only from the saved town and aggregate votes."""
 from __future__ import annotations
 
-from . import __version__, art, engine, foundation
+from . import __version__, art, engine, foundation, proposals
 from .town import write
 
 MARKS = ("👍", "❤️", "🚀")
@@ -97,6 +97,9 @@ def archive(town, *, english=False):
     else:
         lines = ["# Archivio · Archive", "ForkTown · [Italiano](../README.md) · [English](README.en.md)",
                  "[Fondazione / Foundation](days/0000.png)"]
+    if "new_year_tree" in town.state:
+        title = "1 January 2027 · A seed for 2027" if english else "1° gennaio 2027 · Un seme per il 2027"
+        lines.append(f"🌱 [{title}]({town.state['new_year_tree']['proposal']})")
     for end in range((n+6)//7*7, 0, -7):
         start = end - 6
         stop = min(end, n)
@@ -159,6 +162,9 @@ def front(town, lang, *, embedded=False):
     else:
         lines += [tr("Il borgo è pronto. Scegliamo il nome e scriviamo insieme la sua storia.",
                      "The village is ready. Let’s name it and write its story together.")]
+    if not town.founding:
+        lines += proposals.plaque(town, lang)
+    lines += proposals.board(town.meta["repo"], lang)
     if town.meta["parent"]:
         parent = town.meta["parent"]
         lines += [tr("Bivio", "Branched from") + f" · {parent['repo']} · {parent['turn']:02}"]
@@ -181,6 +187,8 @@ def home(town):
     if issue:
         action = "🎉 Iscriviti / Join the village" if town.founding else "🗳️ Vota / Vote"
         links += f"  ·  **[{action}]({issue['url']})**"
+    if "/" in town.meta["repo"]:
+        links += "  ·  [💡 Proposte](#proposte-dei-cittadini) / [Proposals](#citizen-proposals)"
     return "\n\n".join([
         "# ForkTown · " + stage, links,
         front(town, "it", embedded=True), "---", front(town, "en", embedded=True),
@@ -201,8 +209,9 @@ def publish(town):
             if day == n or not page.exists():
                 write(page, report(town, day, english=True))
     preview = any(item.get("building") for item in town.current["offer"]["options"])
-    if preview:
-        art.render(town.state, preview=True).save(folder / "valley.png")
+    current = proposals.scene(town)
+    if preview or current is not town.state:
+        art.render(current, preview=preview).save(folder / "valley.png")
     else:
         (folder / "valley.png").write_bytes(frame.read_bytes())
     write(folder / "README.md", archive(town))

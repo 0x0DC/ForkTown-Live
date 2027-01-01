@@ -95,3 +95,38 @@ class ArtTests(unittest.TestCase):
                 self.assertEqual(expected, details(WORKS[:i], preview=True))
         full = {'season': 'winter', 'buildings': WORKS[:8], 'roles': ROLES}
         self.assertEqual(render(full).tobytes(), render(full, preview=True).tobytes())
+
+    def test_new_year_tree_is_local_and_distinct_in_every_season(self):
+        for season in ('spring', 'summer', 'autumn', 'winter'):
+            state = {'season': season, 'buildings': [], 'roles': ROLES}
+            original = render(state)
+            empty = render(dict(state, new_year_tree={}))
+            self.assertEqual(original.tobytes(), empty.tobytes())
+            stages = set()
+            for stage in ('seed', 'sprout', 'sapling', 'tree', 'blossom'):
+                with self.subTest(season=season, stage=stage):
+                    planted = dict(state, new_year_tree={'stage': stage})
+                    saved = deepcopy(planted)
+                    image = render(planted)
+                    self.assertEqual(planted, saved)
+                    change = ImageChops.difference(original, image)
+                    # Only the small clearing at the upper end of the path may change.
+                    box = (159*3, 60*3, 196*3, 104*3)
+                    self.assertIsNotNone(change.getbbox())
+                    stages.add(image.crop(box).tobytes())
+                    change.paste('black', box)
+                    self.assertIsNone(change.getbbox())
+            self.assertEqual(len(stages), 5)
+
+    def test_new_year_tree_stays_clear_of_trades_buildings_and_previews(self):
+        def footprint(works, roles, preview, stage):
+            state = {'season': 'spring', 'buildings': works, 'roles': roles}
+            planted = dict(state, new_year_tree={'stage': stage})
+            return ImageChops.difference(render(state, preview), render(planted, preview))
+
+        for stage in ('seed', 'blossom'):
+            expected = footprint([], [], False, stage)
+            for i in range(9):
+                with self.subTest(filled=i, stage=stage):
+                    actual = footprint(WORKS[:i], ROLES, True, stage)
+                    self.assertIsNone(ImageChops.difference(expected, actual).getbbox())

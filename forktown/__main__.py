@@ -5,7 +5,7 @@ import argparse
 from pathlib import Path
 from shutil import copy2
 
-from . import foundation
+from . import foundation, proposals
 from .press import MARKS, display, options, publish
 from .town import Town, write
 
@@ -120,6 +120,10 @@ def show(town, lang):
         print(options(offer, lang))
         if town.meta["poll"]:
             print("Vota su GitHub" if it else "Vote on GitHub", town.meta["poll"]["url"])
+    for line in proposals.plaque(town, lang):
+        print(line)
+    if "/" in town.meta["repo"]:
+        print(proposals.links(town.meta["repo"], lang))
     print(town.root / READMES[lang])
 
 

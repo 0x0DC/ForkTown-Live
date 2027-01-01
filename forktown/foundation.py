@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
+from . import proposals
+
 MIN_PLAYERS = 10
 JOIN = "hooray"
 # Key, Italian profession and duty, English profession and duty. Order of arrival matters.
@@ -59,9 +61,11 @@ def evening(town, local: datetime):
             (phase["last_evening"] or "") >= today or phase["complete"]):
         return
     phase["last_evening"] = today
-    if settle(town.state):
-        town.save_settlement()
+    arrival = settle(town.state)
     phase["complete"] = eligible(town.state, phase["players"])
+    grew = proposals.grow(town.state, phase["complete"])
+    if arrival or grew:
+        town.save_settlement()
 
 
 def signup_steps(lang, *, on_issue=False):
@@ -138,6 +142,7 @@ def bulletin(town, lang):
                  "until all five trades are filled. The first evening check with both requirements "
                  "met opens the naming ballot."),
               "![ForkTown](town/valley.png)",
+              *proposals.plaque(town, lang),
               tr("### Gli abitanti simulati", "### Simulated residents"),
               tr("Ogni nuovo abitante porta sette razioni. Il cibo resta al sicuro fino al primo turno. "
                  "Gli abitanti simulati non contano come giocatori.",

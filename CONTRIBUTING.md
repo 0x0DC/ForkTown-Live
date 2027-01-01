@@ -1,18 +1,54 @@
 # Contribuire · Contribute
 
-Per proporre una modifica apri una pull request con un caso di gioco riproducibile, testi in italiano
-e inglese e, per la mappa, una schermata prima e dopo. Lascia intatti i salvataggi e i README
-generati. Un responsabile esamina ogni proposta e ne prova gli effetti prima dell’unione.
+## Italiano
 
-Open a pull request with a reproducible scenario, Italian and English copy, and before/after
-screenshots for map changes. Leave generated saves and README files untouched. A maintainer
-reviews and tests each contribution. See [licenses](CREDITS.md).
+[Proponi un’idea](https://github.com/0x0DC/ForkTown-Live/issues/new?template=proposta.yml) · [Bacheca](https://github.com/0x0DC/ForkTown-Live/issues?q=is%3Aissue%20label%3Aproposal)
 
-- `forktown/engine.py` · pure state transitions and story
-- `forktown/art.py` · original pixel art
-- `forktown/town.py` · ballots, saves and timeline branching
-- `forktown/press.py` · newspaper, map, README and weekly reports
-- `forktown/github.py` · bot, polling and recovery
+Questi link portano alla partita pubblica. Per un fork usa il README del tuo borgo.
+Puoi partecipare già durante la fondazione. Bastano un titolo e una descrizione in italiano
+dell’idea, dei suoi effetti e del momento in cui dovrebbe entrare in gioco. Ometti dati
+personali e identificativi. La [proposta](docs/play.md#proposte-dei-cittadini) compare
+subito in Bacheca con l’etichetta `proposal`. Usa i commenti per discuterne e 👍 sul primo
+messaggio per sostenerla. Il sostegno è informale, senza soglie automatiche né effetti
+sull’iscrizione o sul voto. I manutentori assegnano `accepted` alle idee accolte.
+
+**Per realizzare un’idea**, apri una pull request con un caso di gioco riproducibile,
+testi in italiano e inglese e, per la mappa, immagini prima e dopo. Lascia intatti i
+salvataggi e i README generati. I manutentori esaminano e provano la modifica prima di
+integrarla. Il gioco non esegue il testo delle Issue.
+
+## English
+
+[Suggest an idea](https://github.com/0x0DC/ForkTown-Live/issues/new?template=proposal.yml) · [Noticeboard](https://github.com/0x0DC/ForkTown-Live/issues?q=is%3Aissue%20label%3Aproposal)
+
+These links lead to the public game. For a fork, use your village’s README.
+You can take part even while the village is being founded. Pick a title and describe your
+idea, its effects and timing in English. Leave out personal details and identifiers.
+Your [proposal](docs/play.md#citizen-proposals) appears immediately on the Noticeboard
+with the `proposal` label. Discuss it in the comments and use 👍 on the opening post to
+show informal support. There is no automatic threshold and your sign-up and vote stay
+unchanged. Maintainers mark ideas they accept with `accepted`.
+
+**To implement an idea**, open a pull request with a reproducible scenario, Italian and
+English copy, and before and after screenshots for map changes. Leave generated saves
+and README files untouched. Maintainers review and test each change before merging it.
+The game never runs issue text as code.
+
+## Sviluppo · Development
+
+[Licenze / Licences](CREDITS.md) · [Partita locale / Local game](docs/play.md#partita-locale--local-game)
+
+- `forktown/engine.py` · simulazione e storia / simulation and story
+- `forktown/art.py` · grafica originale / original pixel art
+- `forktown/town.py` · voti, salvataggi e bivi / ballots, saves and branching
+- `forktown/proposals.py` · bacheca ed eventi approvati / noticeboard and reviewed events
+- `forktown/press.py` · giornale, mappa e riepiloghi / newspaper, map and weekly reports
+- `forktown/github.py` · automazione e recupero / bot, polling and recovery
+
+Dopo l’installazione esegui `python -m unittest discover -v` e `python -m forktown demo .demo/review`
+con una cartella di destinazione vuota. Modifica le opzioni di voto solo tra due turni.
+Quando aggiorni un fork, importa codice e grafica lasciando fuori `town/` e i README generati
+dal borgo di origine. Escludi dai commit token, elenchi di reazioni e identificativi degli utenti.
 
 Run `python -m unittest discover -v` and `python -m forktown demo .demo/review` in a fresh directory
 after [setup](docs/play.md). Only change a live offer between rounds. When updating a fork,

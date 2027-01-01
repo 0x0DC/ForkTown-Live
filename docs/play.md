@@ -1,6 +1,6 @@
 # ForkTown · Come si gioca / How to play
 
-**Beta pubblica / Public beta · v0.3.0** · [0x0DC/ForkTown-Live](https://github.com/0x0DC/ForkTown-Live)
+**Beta pubblica / Public beta · v0.4.0** · [0x0DC/ForkTown-Live](https://github.com/0x0DC/ForkTown-Live)
 
 [Italiano](#italiano) · [English](#english) · [Due città, un bivio / Two timelines](demo/README.md) · [Progetto](design.it.md) · [Game design](design.en.md) · [Contribuisci / Contribute](../CONTRIBUTING.md)
 
@@ -25,6 +25,24 @@ non si consumano.
 Al primo controllo serale con **almeno dieci giocatori iscritti e tutti e cinque i mestieri**
 si apre una nuova Issue per scegliere il nome. L’iscrizione vale solo per la fondazione.
 Per votare basta un account personale, anche se arrivi più tardi.
+
+### Proposte dei cittadini
+
+Puoi proporre un’idea già durante la fondazione. Nella partita pubblica usa
+[Proponi un’idea](https://github.com/0x0DC/ForkTown-Live/issues/new?template=proposta.yml).
+Se giochi in un fork, usa il collegamento nel README di quel borgo.
+
+1. Scegli un titolo libero e indica se proponi un evento, un’opera, una regola o un’altra idea.
+2. Scrivi in italiano cosa immagini, che effetto avrebbe e quando dovrebbe succedere. Evita identificativi e dati personali.
+3. Pubblica la Issue. Compare subito in [Bacheca](https://github.com/0x0DC/ForkTown-Live/issues?q=is%3Aissue%20label%3Aproposal) con l’etichetta `proposal`.
+
+Discuti nei commenti. Un 👍 al primo messaggio esprime sostegno informale.
+Non ci sono soglie automatiche e il sostegno lascia invariati iscrizione e voto.
+I manutentori contrassegnano con `accepted` le idee accolte e verificano la modifica
+prima di integrarla. Il gioco non esegue il testo delle proposte.
+
+La prima proposta accolta, [Un seme per il 2027](design.it.md#un-seme-per-il-2027),
+fa crescere un albero insieme al borgo senza consumare risorse o voti.
 
 ### Vota e segui le conseguenze
 
@@ -80,6 +98,24 @@ The population grows from 10 to 15. The game stays on turn zero and consumes no 
 The first evening check with **at least ten registered players and all five trades** opens
 a separate issue to name the village. Sign-ups are only for founding. Anyone with a personal
 account can vote once the polls open, including newcomers.
+
+### Citizen proposals
+
+You can suggest an idea even while the village is being founded. In the public game,
+choose [Suggest an idea](https://github.com/0x0DC/ForkTown-Live/issues/new?template=proposal.yml).
+If you play in a fork, use the link in that village’s README.
+
+1. Give your idea a title of your choice and pick an event, a building project, a rule or another idea.
+2. Write in English. Describe your idea, its effect and when it should happen. Leave out identifiers and personal details.
+3. Submit the issue. It appears immediately on the [Noticeboard](https://github.com/0x0DC/ForkTown-Live/issues?q=is%3Aissue%20label%3Aproposal) with the `proposal` label.
+
+Discuss the idea in the comments. A 👍 on the opening post shows informal support.
+There is no automatic threshold. Your sign-up and vote stay unchanged.
+Maintainers mark the ideas they accept with `accepted` and test each change before merging it.
+The game never runs the text of a proposal as code.
+
+The first accepted proposal, [A seed for 2027](design.en.md#a-seed-for-2027),
+lets a tree grow with the village without using any resources or votes.
 
 ### Vote and see what changes
 
@@ -182,12 +218,16 @@ runs. If the count is saved but the next poll is missing, use `sync`. Use `daily
 an evening while its window is still open. Both `close` and `rerun` are disabled during founding.
 
 **Fork.** Abilita Issues e Actions sulla copia ed esegui `activate` una sola volta.
+Prima di usare i moduli per le proposte, crea le etichette `proposal` e `accepted` in
+**Issues → Labels** del fork se mancano.
 Al turno zero erediti i mestieri, ma servono dieci iscrizioni nel nuovo borgo. Dai turni
 successivi la partita prosegue dal bivio. La copia conserva la storia Git, anche se
 i turni successivi al bivio spariscono dal salvataggio attivo. Mantieni separati
 i salvataggi e i README generati dalle due città.
 
-**Forks.** Enable Issues and Actions on the copy, then run `activate` once. At turn zero
-the fork keeps the trades but needs ten sign-ups of its own. Later turns continue from
+**Forks.** Enable Issues and Actions on the copy, then run `activate` once.
+Before using the proposal forms, create the `proposal` and `accepted` labels under
+**Issues → Labels** in the fork if they are missing. At turn zero the fork keeps
+the trades but needs ten sign-ups of its own. Later turns continue from
 the selected checkpoint. The active save discards later turns, while Git history retains
 them. Keep each town’s saves and generated READMEs separate.

@@ -7,7 +7,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-from . import engine, foundation
+from . import engine, foundation, proposals
 from .press import ballot_text, publish
 from .town import ROME, Town, next_deadline, registrations, tally
 
@@ -132,6 +132,9 @@ def sync(town, api, now, action="sync", expected="", reason="", persist=checkpoi
         gather(town, api, now, action, persist)
         if town.founding:
             return
+    if proposals.first_bloom(town, now.astimezone(ROME).date()):
+        town.commit()
+        persist(town, "Celebrate the first New Year blossom")
     poll = town.meta["poll"]
     url = f"https://github.com/{repo}"
     phase = town.meta.get("foundation")

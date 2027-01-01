@@ -1,6 +1,6 @@
 # ForkTown · La fondazione / Founding the village
 
-**[Italiano](#italiano) · [English](README.en.md)**  ·  **[🎉 Iscriviti / Join the village](https://github.com/0x0DC/ForkTown-Live/issues/1)**
+**[Italiano](#italiano) · [English](README.en.md)**  ·  **[🎉 Iscriviti / Join the village](https://github.com/0x0DC/ForkTown-Live/issues/1)**  ·  [💡 Proposte](#proposte-dei-cittadini) / [Proposals](#citizen-proposals)
 
 ## Italiano
 
@@ -24,6 +24,12 @@ Dalle 21, ora di Roma, il borgo riconta le iscrizioni e accoglie un nuovo abitan
 
 ![ForkTown](town/valley.png)
 
+### 🌱 [Un seme per il 2027](https://github.com/0x0DC/ForkTown-Live/issues/2)
+
+Cerca il cartello rosso a sinistra del ponte. Accanto c’è un seme dorato. Quando arriverà l’esploratore, spunterà il primo germoglio.
+
+*Prima proposta · Piantato da 0x0DC il 1° gennaio 2027*
+
 ### Gli abitanti simulati
 
 Ogni nuovo abitante porta sette razioni. Il cibo resta al sicuro fino al primo turno. Gli abitanti simulati non contano come giocatori.
@@ -38,11 +44,17 @@ Ogni nuovo abitante porta sette razioni. Il cibo resta al sicuro fino al primo t
 
 Abitanti **13** · Cibo **91** · Legname **33** · Monete **12** · Felicità **64**
 
+### Proposte dei cittadini
+
+**[💡 Proponi un’idea](https://github.com/0x0DC/ForkTown-Live/issues/new?template=proposta.yml)** · [Bacheca](https://github.com/0x0DC/ForkTown-Live/issues?q=is%3Aissue%20label%3Aproposal)
+
+Puoi proporre un evento, un’opera o una regola anche durante la fondazione. Lascia 👍 sul primo messaggio per sostenere un’idea. Il sostegno è separato dal voto. I responsabili valutano e provano le proposte prima di integrarle.
+
 ---
 
 [Archivio e settimane](town/README.md) · [Due città, un bivio](docs/demo/README.md) · [Regole e fork](docs/play.md#italiano) · [Progetto](docs/design.it.md) · [Contribuisci](CONTRIBUTING.md)
 
-ForkTown 0.3.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)
+ForkTown 0.4.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)
 
 ---
 
@@ -68,6 +80,12 @@ From 21:00 Europe/Rome, we recount registrations and welcome one new resident pe
 
 ![ForkTown](town/valley.png)
 
+### 🌱 [A seed for 2027](https://github.com/0x0DC/ForkTown-Live/issues/2)
+
+Look for the red sign to the left of the bridge. A golden seed lies beside it. The first shoot will appear when the scout arrives.
+
+*First proposal · Planted by 0x0DC on 1 January 2027*
+
 ### Simulated residents
 
 Each arrival brings seven rations. Food stays untouched until the first turn. Simulated residents do not count as players.
@@ -82,8 +100,14 @@ Each arrival brings seven rations. Food stays untouched until the first turn. Si
 
 People **13** · Food **91** · Wood **33** · Coins **12** · Happiness **64**
 
+### Citizen proposals
+
+**[💡 Suggest an idea](https://github.com/0x0DC/ForkTown-Live/issues/new?template=proposal.yml)** · [Noticeboard](https://github.com/0x0DC/ForkTown-Live/issues?q=is%3Aissue%20label%3Aproposal)
+
+Suggest an event, a building project or a rule, even before the village has a name. React with 👍 on the opening post to support an idea. Support is separate from voting. Maintainers review and test proposals before adding them to the game.
+
 ---
 
 [Archive and weekly reports](town/README.en.md) · [Two timelines](docs/demo/README.en.md) · [Rules and forks](docs/play.md#english) · [Game design](docs/design.en.md) · [Contribute](CONTRIBUTING.md)
 
-ForkTown 0.3.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)
+ForkTown 0.4.0 · [MIT](LICENSE) · [Art & text CC BY 4.0](CREDITS.md)

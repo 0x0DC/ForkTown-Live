@@ -545,6 +545,84 @@ class _Valley:
         self.box('#057463', x+3, y-16, 3, 8)
         self.box('#057463', x, y-13, 8, 3)
 
+    def new_year_tree(self, x, y, stage):
+        """One planting by the upper path. The little sign marks it even in winter."""
+        mature = stage in ('tree', 'blossom')
+        if mature:
+            self.tree(x, y, 9)
+        self.oval(self.shadow, x, y+1, 11, 4)
+        self.oval(WOOD, x, y, 8, 3)
+        self.oval('#a85d36', x, y-1, 7, 3)
+        self.line('#dd8e4a', x-6, y-1, x-3, y-3, x+3, y-3)
+        for dx, dy in [(-5, 0), (-3, 1), (3, 0), (5, -2)]:
+            self.box(WOOD, x+dx, y+dy, 2, 1)
+            self.box(HONEY, x+dx, y+dy-1, 1, 1)
+
+        # A painted sprout on a little red arrow, shared by both languages.
+        u, v = x-15, y+1
+        self.oval(self.shadow, u+1, v, 4, 1)
+        self.box(WOOD, u-1, v-15, 3, 16)
+        self.box(HONEY, u-1, v-15, 1, 15)
+        self.poly('#b8352a', u-5, v-14, u+3, v-14, u+8, v-10,
+                  u+3, v-5, u-5, v-5, edge=INK)
+        self.line('#ff9441', u-4, v-13, u+3, v-13, u+6, v-10)
+        self.line(IVORY, u, v-6, u, v-9, u+3, v-12)
+        self.box(IVORY, u+2, v-12, 3, 2)
+        self.box(IVORY, u+1, v-11, 2, 2)
+        self.box(IVORY, u-3, v-10, 2, 2)
+        self.box(IVORY, u-2, v-9, 2, 2)
+
+        if stage == 'seed':
+            # A golden kernel peeking out of the furrow under a glint of light.
+            self.oval(WOOD, x, y-2, 4, 3)
+            self.poly('#ffac24', x-3, y-2, x-1, y-4, x+3, y-5, x+2, y-2, x, y)
+            self.line(IVORY, x-2, y-2, x, y-4, x+2, y-4)
+            self.line(OAK, x-3, y, x+1, y-1, x+4, y)
+            for dx, dy, r in [(0, -11, 3), (6, -7, 1)]:
+                self.oval('#e89321', x+dx, y+dy, r-1, r-1)
+                self.line('#ffce31', x+dx-r, y+dy, x+dx+r, y+dy)
+                self.line('#ffce31', x+dx, y+dy-r, x+dx, y+dy+r)
+                self.line(SNOW, x+dx, y+dy-r+1, x+dx, y+dy+r-1)
+                self.box(SNOW, x+dx-1, y+dy, 3, 1)
+        elif not mature:
+            # The first pair of leaves; the young tree then puts out two branches.
+            young = stage == 'sapling'
+            height = 17 if young else 8
+            self.box(WOOD if young else PINE[0], x-1, y-height, 3, height)
+            self.box(HONEY if young else '#94c73c', x, y-height, 1, height-1)
+            leaves = [(0, 0, -1), (0, -2, 1)]
+            if young:
+                # The medic's wooden stake, fastened with a red cloth tie.
+                self.box(WOOD, x+4, y-10, 3, 10)
+                self.box(HONEY, x+4, y-10, 1, 10)
+                self.box(IVORY, x+4, y-10, 3, 1)
+                self.line(ROOF[0], x-1, y-6, x+6, y-4, w=2)
+                self.line(ROOF[2], x-1, y-7, x+6, y-5)
+                leaves.extend([(-2, 7, -1), (3, 6, 1)])
+            for dx, dy, side in leaves:
+                a, b = x+dx, y-height+dy
+                self.line(PINE[0], x, b+3, a, b, w=2)
+                self.poly('#55aa46', a, b, a+side, b-3, a+6*side, b-4,
+                          a+5*side, b, a+2*side, b+1, edge=PINE[0])
+                self.line('#e3ef62', a+2*side, b-2, a+4*side, b-3)
+        else:
+            self.box(WOOD, x-2, y-5, 5, 5)
+            self.box(OAK, x-1, y-5, 2, 5)
+            self.line(WOOD, x-1, y-3, x-4, y)
+            self.line(WOOD, x+1, y-3, x+4, y-1)
+            if stage == 'blossom':
+                for dx, dy in [(-1, -28), (-6, -23), (4, -23), (-1, -19),
+                               (8, -17), (-8, -16), (3, -13)]:
+                    a, b = x+dx, y+dy
+                    self.oval(BLOSSOMS[0], a, b, 3, 3)
+                    self.oval(BLOSSOMS[1], a, b-1, 3, 2)
+                    for i, j in [(-2, 0), (0, -2), (1, 0), (0, 1)]:
+                        self.box('#ffdfce', a+i, b+j, 2, 2)
+                    self.box('#ff9f1e', a, b, 1, 1)
+                for dx, dy in [(-6, -5), (7, -7), (10, -2), (6, 2), (-4, 2)]:
+                    self.box(BLOSSOMS[1], x+dx, y+dy, 2, 1)
+                    self.box('#ffdfce', x+dx, y+dy-1, 1, 1)
+
     def empty_plot(self, x, y):
         # A separate RNG keeps unrelated meadows identical after a vote.
         rng = Random(x)
@@ -571,14 +649,17 @@ class _Valley:
         self.line(IVORY, x-5, y-32, x-5, y-37, x+5, y-37)
         self.line(IVORY, x-9, y-30, x, y-21)
 
-    def draw(self, buildings, preview, roles):
+    def draw(self, buildings, preview, roles, tree_stage=None):
         self.sky()
         self.river()
         self.roads()
+        planted = tree_stage in ('seed', 'sprout', 'sapling', 'tree', 'blossom')
         # Small groups of rushes break up the angular banks.
         for x, y in [(175, 87), (196, 99), (160, 119), (228, 139), (191, 149),
                     (150, 160), (175, 175), (213, 190), (248, 182), (271, 196),
                     (217, 219), (124, 221)]:
+            if planted and (x, y) == (175, 87):
+                continue  # Clear the rushes behind the new planting.
             for i in (0, 3, 6):
                 h = 3+(x+i)%5
                 self.line('#427343', x+i-1, y-h, x+i, y)
@@ -630,6 +711,8 @@ class _Valley:
                 ('medic', self.infirmary, 294, 135)]:
             if role in roles:
                 items.append((y, detail, (x, y)))
+        if planted:
+            items.append((98, self.new_year_tree, (180, 97, tree_stage)))
         for i, (x, y) in enumerate(SITES):
             if i < len(buildings):
                 items.append((y, self.building, (buildings[i], x, y)))
@@ -649,7 +732,8 @@ def render(state, preview=False) -> Image.Image:
     """Return a static map. Preview marks the next available plot, if any."""
     inhabited = state.get('population', 10) > 0
     valley = _Valley(state['season'], inhabited)
-    valley.draw(state['buildings'], preview, state.get('roles', ()))
+    valley.draw(state['buildings'], preview, state.get('roles', ()),
+                state.get('new_year_tree', {}).get('stage'))
     if not inhabited:
         valley.image = ImageEnhance.Color(valley.image).enhance(.25)
     return valley.image.resize((1200, 696), Image.Resampling.NEAREST)

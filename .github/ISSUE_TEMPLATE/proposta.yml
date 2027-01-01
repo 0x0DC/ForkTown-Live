@@ -1,0 +1,43 @@
+name: Proposta per il borgo · Italiano
+description: Proponi un evento, un’opera, una regola o un’altra idea per ForkTown.
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Puoi proporre un’idea anche durante la fondazione. Scrivi in italiano e scegli un titolo breve, per esempio **Un seme per il 2027**.
+
+        La proposta sarà visibile in bacheca appena la pubblichi. Lascia fuori nomi, identificativi e altri dati personali.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Che cosa proponi?
+      options:
+        - Un evento
+        - Un’opera
+        - Una regola
+        - Un’altra idea
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Come funziona la tua idea?
+      placeholder: Piantiamo un seme che cresce insieme al borgo.
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: Che cosa cambierebbe per il borgo?
+      placeholder: Sulla mappa comparirebbe un albero, senza consumare risorse o voti.
+    validations:
+      required: true
+  - type: input
+    id: timing
+    attributes:
+      label: Quando dovrebbe succedere?
+      description: Puoi indicare una data, una stagione o una condizione del gioco.
+      placeholder: Il primo germoglio spunta quando arriva l’esploratore.
+    validations:
+      required: true

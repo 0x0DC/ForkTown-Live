@@ -1,0 +1,43 @@
+name: Village proposal · English
+description: Suggest an event, a building project, a rule or another idea for ForkTown.
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can suggest an idea even while the village is being founded. Write in English and choose a short title, such as **A seed for 2027**.
+
+        Your proposal will appear on the board as soon as you submit it. Leave out names, identifiers and other personal details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - An event
+        - A building project
+        - A rule
+        - Another idea
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would your idea work?
+      placeholder: Plant a seed that grows with the village.
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: What would change for the village?
+      placeholder: A tree would appear on the map without costing any resources or votes.
+    validations:
+      required: true
+  - type: input
+    id: timing
+    attributes:
+      label: When should it happen?
+      description: You can give a date, a season or a condition in the game.
+      placeholder: The first sprout appears when the scout arrives.
+    validations:
+      required: true

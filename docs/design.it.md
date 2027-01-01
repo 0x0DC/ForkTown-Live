@@ -1,6 +1,6 @@
 # ForkTown · Come nasce una città
 
-**Beta pubblica v0.3.0** · [English](design.en.md) · [Gioca su ForkTown-Live](https://github.com/0x0DC/ForkTown-Live) · [Regole in italiano e inglese](play.md) · [Contribuisci](../CONTRIBUTING.md)
+**Beta pubblica v0.4.0** · [English](design.en.md) · [Gioca su ForkTown-Live](https://github.com/0x0DC/ForkTown-Live) · [Regole in italiano e inglese](play.md) · [Contribuisci](../CONTRIBUTING.md)
 
 Sull’ultimo prato vicino al fiume c’è posto per un orto, un mercato o un parco.
 La comunità sceglie una sola opera. Chi si chiede «E se avessimo scelto il mercato?»
@@ -21,6 +21,18 @@ resta a zero e nessuno consuma le riserve.
 Il primo controllo serale con **almeno dieci giocatori iscritti e tutti e cinque i mestieri**
 apre il voto sul nome. Da quel momento chiunque abbia un account GitHub personale può votare.
 L’iscrizione iniziale e il voto sul nome si svolgono in due Issue diverse.
+
+## Un seme per il 2027
+
+Il fondatore ha aperto la prima [proposta dei cittadini](play.md#proposte-dei-cittadini)
+il 1° gennaio 2027, [Un seme per il 2027](https://github.com/0x0DC/ForkTown-Live/issues/2).
+Un seme simbolico sulla mappa racconta la crescita del borgo. Quando arriva l’esploratore,
+spunta un germoglio. Con il medico diventa un alberello. L’albero diventa adulto alla
+fondazione del borgo, quando si apre il voto sul nome.
+
+La prima fioritura avviene al primo aggiornamento dal **1° gennaio 2028** in cui l’albero
+è adulto. Fa fede l’ora di Roma (`Europe/Rome`). La crescita e la fioritura non consumano
+risorse né voti.
 
 ## Una sera nella valle
 
@@ -129,7 +141,6 @@ più tardi, il giornale racconta due storie diverse.
 
 > «Le oche», precisa Ada, «sono rimaste in entrambe le città.»
 
-Per proporre una nuova opera, una regola o un evento, descrivi in una
-[pull request](../CONTRIBUTING.md) come riprodurre la situazione e quali conseguenze
-ti aspetti sulla mappa o nel giornale. Includi i testi in italiano e inglese e lascia
-intatti i salvataggi e i README generati dalla partita.
+Hai un’idea per il prato? [Proponila in italiano](play.md#proposte-dei-cittadini)
+o partecipa alla discussione in Bacheca. Se vuoi anche realizzarla,
+segui la [guida per contribuire al codice](../CONTRIBUTING.md).

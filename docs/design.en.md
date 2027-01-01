@@ -1,6 +1,6 @@
 # ForkTown · How a town takes shape
 
-**Public beta v0.3.0** · [Italiano](design.it.md) · [Play in English](../README.en.md) · [How to play](play.md#english) · [Contribute](../CONTRIBUTING.md)
+**Public beta v0.4.0** · [Italiano](design.it.md) · [Play in English](../README.en.md) · [How to play](play.md#english) · [Contribute](../CONTRIBUTING.md)
 
 The last meadow by the river has room for a garden, a market or a park.
 The community can choose just one. If you find yourself wondering “What if we’d picked
@@ -22,6 +22,18 @@ While the village waits, the game stays on turn zero and the food stores remain 
 The first evening check with **at least ten registered players and all five trades**
 opens the poll to name the village. From then on, anyone with a personal GitHub account
 can vote. Sign-ups and the naming poll take place in separate issues.
+
+## A seed for 2027
+
+On 1 January 2027 the founder opened the first [citizen proposal](play.md#citizen-proposals),
+[A seed for 2027](https://github.com/0x0DC/ForkTown-Live/issues/2).
+A symbolic seed on the map grows with the village. It sprouts when the scout
+arrives and becomes a sapling when the medic arrives. The tree reaches maturity when
+the village is founded and the naming poll opens.
+
+A mature tree blooms at the first update on or after **1 January 2028**. A younger tree
+waits until it reaches maturity. Updates follow Rome time (`Europe/Rome`). The tree
+grows and flowers without using any resources or votes.
 
 ## An evening in the valley
 
@@ -130,7 +142,6 @@ later, the two editions of the village newspaper tell different stories.
 
 > “The geese,” Ada adds, “stayed in both towns.”
 
-To propose a new project, rule or event, open a [pull request](../CONTRIBUTING.md).
-Explain how to reproduce the situation and what you expect to see on the map or in
-the newspaper. Include both Italian and English text and leave the game’s saves and
-generated READMEs untouched.
+Have an idea for the meadow? [Suggest it in English](play.md#citizen-proposals)
+or join the discussion on the Noticeboard. If you also want to build it,
+see the [guide to contributing code](../CONTRIBUTING.md).
