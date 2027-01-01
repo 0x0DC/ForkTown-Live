@@ -16,7 +16,7 @@ Ada brought bread. Nilo put up a sign with no name yet. Before we name this plac
 
 **A comment containing 🎉 won’t register you.** Reactions on replies don’t count either. The README total updates at the next check.
 
-**1/10** real players registered  ·  **2/5** trades filled
+**1/10** real players registered  ·  **3/5** trades filled
 
 From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.
 
@@ -30,11 +30,11 @@ Each arrival brings seven rations. Food stays untouched until the first turn. Si
 |---|---|---|
 | Farmer | Tends the fields and prepares the harvest. | Here |
 | Carpenter | Cuts planks for new homes. | Here |
-| Builder | Builds shelter for new arrivals. | Expected |
+| Builder | Builds shelter for new arrivals. | Here |
 | Scout | Marks safe trails across the valley. | Expected |
 | Medic | Opens the first aid station. | Expected |
 
-People **12** · Food **84** · Wood **33** · Coins **12** · Happiness **64**
+People **13** · Food **91** · Wood **33** · Coins **12** · Happiness **64**
 
 ---
 
