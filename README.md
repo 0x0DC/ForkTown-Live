@@ -22,7 +22,7 @@ Ada ha portato il pane. Nilo ha piantato un cartello ancora senza nome. Prima di
 
 Ada ti aspetta sul ponte. Sulla mappa si accende una lanterna per iscritto, senza nomi, fino a dieci. Dall’undicesimo appare anche una corona di stelle. Il conteggio è previsto ogni 30 minuti circa, con possibili ritardi.
 
-**2/10** giocatori reali iscritti  ·  **3/5** mestieri coperti
+**2/10** giocatori reali iscritti  ·  **4/5** mestieri coperti
 
 Dalle 21, ora di Roma, il borgo riconta le iscrizioni e accoglie un nuovo abitante a sera fino al quinto mestiere. Al primo controllo serale con entrambi i requisiti si apre il voto sul nome.
 
@@ -30,7 +30,7 @@ Dalle 21, ora di Roma, il borgo riconta le iscrizioni e accoglie un nuovo abitan
 
 ### 🌱 [Un seme per il 2027](https://github.com/0x0DC/ForkTown-Live/issues/2)
 
-Cerca il cartello rosso a sinistra del ponte. Accanto c’è un seme dorato. Quando arriverà l’esploratore, spunterà il primo germoglio.
+L’esploratore ha scorto due foglie accanto al cartello rosso. All’arrivo del medico avremo un alberello.
 
 *Prima proposta · Piantato da 0x0DC il 1° gennaio 2027*
 
@@ -43,10 +43,10 @@ Ogni nuovo abitante porta sette razioni. Il cibo resta al sicuro fino al primo t
 | Contadino | Coltiva la terra e prepara i raccolti. | Presente |
 | Falegname | Prepara le assi per le nuove case. | Presente |
 | Costruttore | Costruisce un rifugio per chi arriva. | Presente |
-| Esploratore | Segna i sentieri sicuri della valle. | In arrivo |
+| Esploratore | Segna i sentieri sicuri della valle. | Presente |
 | Medico | Apre il primo presidio di cura. | In arrivo |
 
-Abitanti **13** · Cibo **91** · Legname **33** · Monete **12** · Felicità **64**
+Abitanti **14** · Cibo **98** · Legname **33** · Monete **12** · Felicità **64**
 
 ### Proposte dei cittadini
 
@@ -82,7 +82,7 @@ Ada brought bread. Nilo put up a sign with no name yet. Before we name this plac
 
 Ada welcomes everyone at the bridge. The map shows one lantern per player up to ten, with no names attached. A ring of stars appears when eleven or more players sign up. We check sign-ups about every 30 minutes. Updates may be delayed.
 
-**2/10** real players registered  ·  **3/5** trades filled
+**2/10** real players registered  ·  **4/5** trades filled
 
 From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.
 
@@ -90,7 +90,7 @@ From 21:00 Europe/Rome, we recount registrations and welcome one new resident pe
 
 ### 🌱 [A seed for 2027](https://github.com/0x0DC/ForkTown-Live/issues/2)
 
-Look for the red sign to the left of the bridge. A golden seed lies beside it. The first shoot will appear when the scout arrives.
+The scout spotted two leaves by the red sign. When the medic arrives, the shoot will become a sapling.
 
 *First proposal · Planted by 0x0DC on 1 January 2027*
 
@@ -103,10 +103,10 @@ Each arrival brings seven rations. Food stays untouched until the first turn. Si
 | Farmer | Tends the fields and prepares the harvest. | Here |
 | Carpenter | Cuts planks for new homes. | Here |
 | Builder | Builds shelter for new arrivals. | Here |
-| Scout | Marks safe trails across the valley. | Expected |
+| Scout | Marks safe trails across the valley. | Here |
 | Medic | Opens the first aid station. | Expected |
 
-People **13** · Food **91** · Wood **33** · Coins **12** · Happiness **64**
+People **14** · Food **98** · Wood **33** · Coins **12** · Happiness **64**
 
 ### Citizen proposals
 

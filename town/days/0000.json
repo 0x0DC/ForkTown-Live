@@ -47,28 +47,29 @@
   "state": {
     "baseline": {
       "coins": 12,
-      "food": 91,
+      "food": 98,
       "joy": 64,
-      "population": 13,
+      "population": 14,
       "wood": 33
     },
     "buildings": [],
     "coins": 12,
-    "food": 91,
-    "founding_population": 13,
+    "food": 98,
+    "founding_population": 14,
     "joy": 64,
     "law": null,
     "name": "ForkTown",
     "new_year_tree": {
       "planted_on": "2027-01-01",
       "proposal": "https://github.com/0x0DC/ForkTown-Live/issues/2",
-      "stage": "seed"
+      "stage": "sprout"
     },
-    "population": 13,
+    "population": 14,
     "roles": [
       "farmer",
       "carpenter",
-      "builder"
+      "builder",
+      "scout"
     ],
     "ruins": false,
     "season": "spring",

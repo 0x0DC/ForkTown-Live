@@ -20,7 +20,7 @@ Ada brought bread. Nilo put up a sign with no name yet. Before we name this plac
 
 Ada welcomes everyone at the bridge. The map shows one lantern per player up to ten, with no names attached. A ring of stars appears when eleven or more players sign up. We check sign-ups about every 30 minutes. Updates may be delayed.
 
-**2/10** real players registered  ·  **3/5** trades filled
+**2/10** real players registered  ·  **4/5** trades filled
 
 From 21:00 Europe/Rome, we recount registrations and welcome one new resident per evening until all five trades are filled. The first evening check with both requirements met opens the naming ballot.
 
@@ -28,7 +28,7 @@ From 21:00 Europe/Rome, we recount registrations and welcome one new resident pe
 
 ### 🌱 [A seed for 2027](https://github.com/0x0DC/ForkTown-Live/issues/2)
 
-Look for the red sign to the left of the bridge. A golden seed lies beside it. The first shoot will appear when the scout arrives.
+The scout spotted two leaves by the red sign. When the medic arrives, the shoot will become a sapling.
 
 *First proposal · Planted by 0x0DC on 1 January 2027*
 
@@ -41,10 +41,10 @@ Each arrival brings seven rations. Food stays untouched until the first turn. Si
 | Farmer | Tends the fields and prepares the harvest. | Here |
 | Carpenter | Cuts planks for new homes. | Here |
 | Builder | Builds shelter for new arrivals. | Here |
-| Scout | Marks safe trails across the valley. | Expected |
+| Scout | Marks safe trails across the valley. | Here |
 | Medic | Opens the first aid station. | Expected |
 
-People **13** · Food **91** · Wood **33** · Coins **12** · Happiness **64**
+People **14** · Food **98** · Wood **33** · Coins **12** · Happiness **64**
 
 ### Citizen proposals
 
